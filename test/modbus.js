@@ -646,6 +646,7 @@ const unitChecks = async () => {
     base: 0,
     log() {},
     getName: () => 'battery',
+    hasCapability: () => false,
     getStoreValue: (key) => store[key] ?? null,
     setStoreValue: async (key, value) => {
       store[key] = value;
@@ -711,6 +712,7 @@ const unitChecks = async () => {
   const pairStore = { chargedLast: 6 };
   const pair = {
     ...device,
+    counterLast: undefined, // its own device: nothing counted in memory yet
     detected: { batteries: [0, 256] },
     getStoreValue: (key) => pairStore[key] ?? null,
     setStoreValue: async (key, value) => {
