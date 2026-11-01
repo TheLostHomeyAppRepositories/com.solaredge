@@ -327,13 +327,15 @@ const CASES = [
       battery_min_soc: 0.06,
       'meter_power.charged': null,
     }],
-    // the dump shows no advanced power control: remote control is refused, nothing written
+    // the dump shows no advanced power control: remote control runs with a warning, gone after it
     scenario: {
       battery_modbus: async ({ device, holding, name }) => {
         if (!device.hasCapability('target_power')) return;
-        const refused = await act(device, { target_power: 1000 });
-        check(refused?.message === device.homey.__('errors.advancedPowerControlOff'), `${name}: ${refused?.message}`);
-        check(holding[0xe004] === 2, `${name}: storage mode ${holding[0xe004]} after a refusal`);
+        check(await act(device, { target_power: 1000 }) === null, `${name}: refused without advanced power control`);
+        check(holding[0xe004] === 4 && holding[0xe00d] === 3, `${name}: charge command ${holding[0xe004]} ${holding[0xe00d]}`);
+        check(device.warning === device.homey.__('errors.advancedPowerControlOff'), `${name}: warning ${device.warning}`);
+        await act(device, { target_power_mode: 'time_of_use' });
+        check(holding[0xe004] === 2 && device.warning === null, `${name}: back to ${holding[0xe004]}, warning ${device.warning}`);
       },
     },
   },
@@ -389,6 +391,7 @@ const CASES = [
         await device.setSettings({ ignoreExportLimit: true });
         check(await act(device, { target_power: 1000 }) === null, `${name}: refused with ignoreExportLimit on`);
         check(holding[0xe00d] === 3 && floatAt(holding, 0xe00e) === 1000, `${name}: opted-out charge ${holding[0xe00d]} ${floatAt(holding, 0xe00e)}`);
+        check(device.warning === device.homey.__('errors.exportLimitIgnored'), `${name}: opt-out warning ${device.warning}`);
         await device.setSettings({ ignoreExportLimit: false });
         await device.onSettings({
           oldSettings: { ignoreExportLimit: true }, newSettings: { ignoreExportLimit: false }, changedKeys: ['ignoreExportLimit'],
@@ -397,6 +400,7 @@ const CASES = [
         await device.queueControl(modeControl, async () => {});
         check(holding[0xe00d] === 1 && device.getCapabilityValue('target_power_mode') === null,
           `${name}: opt-out off left command ${holding[0xe00d]}, mode ${device.getCapabilityValue('target_power_mode')}`);
+        check(device.warning === null, `${name}: warning ${device.warning} after the opt-out ended`);
         holding[0xe00d] = 0; // eslint-disable-line no-param-reassign
         await device.keepAlive();
         check(holding[0xe00d] === 0, `${name}: keep-alive renewed remote control after the opt-out ended (${holding[0xe00d]})`);
