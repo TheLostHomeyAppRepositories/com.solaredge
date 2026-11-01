@@ -40,9 +40,6 @@ module.exports = class SolarEdgeBatteryModbusDevice extends ModbusDevice {
   async onSettings(event) {
     if (this.base !== 0) return;
     await super.onSettings(event);
-    if (event.changedKeys.includes('ignoreExportLimit') && event.newSettings.ignoreExportLimit !== true) {
-      this.runAction('exportLimitRestored').catch((error) => this.error(error));
-    }
   }
 
   async setControl(values) {
