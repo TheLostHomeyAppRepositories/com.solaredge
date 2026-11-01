@@ -21,7 +21,7 @@
     "exportLimitOff": "Innmatingsbegrensning er av i inverteren: installatøren setter den opp, med en måler.",
     "exportLimitRejected": "Inverteren godtok ikke innmatingsgrensen.",
     "advancedPowerControlOff": "Fjernstyring av batteriet krever advanced power control i inverteren (0xF142 = 1, 0xF104 = 4); spør installatøren din.",
-    "exportLimitActive": "Fjernstyring av batteriet virker ikke mens innmatingsbegrensning er på i inverteren (SolarEdge Power Control-dokument).",
+    "exportLimitActive": "Fjernstyring av batteriet virker ikke mens innmatingsbegrensning er på i inverteren (SolarEdge Power Control-dokument); se innstillingen 'Ignorer innmatingsbegrensning'.",
     "socRange": "Reservekapasiteten må være 0–100 %.",
     "backupReserveRejected": "Inverteren godtok ikke reservekapasiteten.",
     "noCarConnected": "Ingen bil tilkoblet.",

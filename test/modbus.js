@@ -384,6 +384,23 @@ const CASES = [
         device.problems.splice(logged); // the 'action failed' log line of the refusal
         holding[0xe000] = exportControl; // eslint-disable-line no-param-reassign
         check(refusal === device.homey.__('errors.exportLimitActive'), `${name}: charge limit refused with ${refusal}`);
+        // the user's opt-out runs it with export limitation on; turning it off stops it at once
+        holding[0xe000] = 1; // eslint-disable-line no-param-reassign
+        await device.setSettings({ ignoreExportLimit: true });
+        check(await act(device, { target_power: 1000 }) === null, `${name}: refused with ignoreExportLimit on`);
+        check(holding[0xe00d] === 3 && floatAt(holding, 0xe00e) === 1000, `${name}: opted-out charge ${holding[0xe00d]} ${floatAt(holding, 0xe00e)}`);
+        await device.setSettings({ ignoreExportLimit: false });
+        await device.onSettings({
+          oldSettings: { ignoreExportLimit: true }, newSettings: { ignoreExportLimit: false }, changedKeys: ['ignoreExportLimit'],
+        });
+        const modeControl = device.controls.find((control) => control.capabilities.includes('target_power_mode'));
+        await device.queueControl(modeControl, async () => {});
+        check(holding[0xe00d] === 1 && device.getCapabilityValue('target_power_mode') === null,
+          `${name}: opt-out off left command ${holding[0xe00d]}, mode ${device.getCapabilityValue('target_power_mode')}`);
+        holding[0xe00d] = 0; // eslint-disable-line no-param-reassign
+        await device.keepAlive();
+        check(holding[0xe00d] === 0, `${name}: keep-alive renewed remote control after the opt-out ended (${holding[0xe00d]})`);
+        holding[0xe000] = exportControl; // eslint-disable-line no-param-reassign
         // someone else left remote control: the limit is kept, the mode not taken back
         holding[0xe004] = 1; // eslint-disable-line no-param-reassign
         await device.runAction('powerLimit', { direction: 'charge', watts: 2000 });

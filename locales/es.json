@@ -21,7 +21,7 @@
     "exportLimitOff": "La limitación de inyección está desactivada en el inversor: la configura el instalador, con un medidor.",
     "exportLimitRejected": "El inversor no aceptó el límite de inyección.",
     "advancedPowerControlOff": "El control remoto de la batería requiere advanced power control en el inversor (0xF142 = 1, 0xF104 = 4); consulta a tu instalador.",
-    "exportLimitActive": "El control remoto de la batería no funciona mientras la limitación de inyección esté activa en el inversor (documento SolarEdge Power Control).",
+    "exportLimitActive": "El control remoto de la batería no funciona mientras la limitación de inyección esté activa en el inversor (documento SolarEdge Power Control); consulta el ajuste 'Ignorar la limitación de inyección'.",
     "socRange": "La reserva de respaldo debe ser 0–100 %.",
     "backupReserveRejected": "El inversor no aceptó la reserva de respaldo.",
     "noCarConnected": "No hay ningún coche conectado.",

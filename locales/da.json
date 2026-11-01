@@ -21,7 +21,7 @@
     "exportLimitOff": "Leveringsbegrænsning er slået fra i inverteren: installatøren opsætter den med en måler.",
     "exportLimitRejected": "Inverteren accepterede ikke leveringsgrænsen.",
     "advancedPowerControlOff": "Fjernstyring af batteriet kræver advanced power control i inverteren (0xF142 = 1, 0xF104 = 4); spørg din installatør.",
-    "exportLimitActive": "Fjernstyring af batteriet virker ikke, mens leveringsbegrænsning er slået til i inverteren (SolarEdge Power Control-dokument).",
+    "exportLimitActive": "Fjernstyring af batteriet virker ikke, mens leveringsbegrænsning er slået til i inverteren (SolarEdge Power Control-dokument); se indstillingen 'Ignorer leveringsbegrænsning'.",
     "socRange": "Backupreserven skal være 0–100 %.",
     "backupReserveRejected": "Inverteren accepterede ikke backupreserven.",
     "noCarConnected": "Ingen bil tilsluttet.",

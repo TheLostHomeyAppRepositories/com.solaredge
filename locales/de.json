@@ -21,7 +21,7 @@
     "exportLimitOff": "Die Einspeisebegrenzung ist im Wechselrichter aus: der Installateur richtet sie mit einem Zähler ein.",
     "exportLimitRejected": "Der Wechselrichter hat das Einspeiselimit nicht übernommen.",
     "advancedPowerControlOff": "Die Fernsteuerung der Batterie erfordert Advanced Power Control im Wechselrichter (0xF142 = 1, 0xF104 = 4); frage deinen Installateur.",
-    "exportLimitActive": "Die Fernsteuerung der Batterie läuft nicht, solange die Einspeisebegrenzung im Wechselrichter an ist (SolarEdge-Power-Control-Dokument).",
+    "exportLimitActive": "Die Fernsteuerung der Batterie läuft nicht, solange die Einspeisebegrenzung im Wechselrichter an ist (SolarEdge-Power-Control-Dokument); siehe die Einstellung 'Einspeisebegrenzung ignorieren'.",
     "socRange": "Die Notstromreserve muss 0–100 % betragen.",
     "backupReserveRejected": "Der Wechselrichter hat die Notstromreserve nicht übernommen.",
     "noCarConnected": "Kein Auto angeschlossen.",

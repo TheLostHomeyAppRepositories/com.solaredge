@@ -2676,6 +2676,41 @@
                 "ar": "حد التفريغ (Flow)",
                 "ko": "방전 한도 (Flow)"
               }
+            },
+            {
+              "id": "ignoreExportLimit",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Ignore export limitation",
+                "nl": "Terugleverbegrenzing negeren",
+                "de": "Einspeisebegrenzung ignorieren",
+                "fr": "Ignorer la limitation d'injection",
+                "es": "Ignorar la limitación de inyección",
+                "it": "Ignora la limitazione di immissione",
+                "da": "Ignorer leveringsbegrænsning",
+                "sv": "Ignorera inmatningsbegränsning",
+                "no": "Ignorer innmatingsbegrensning",
+                "pl": "Ignoruj ograniczenie oddawania",
+                "ru": "Игнорировать ограничение отдачи",
+                "ar": "تجاهل تحديد التصدير",
+                "ko": "송전 제한 무시"
+              },
+              "hint": {
+                "en": "Allows remote battery control while export limitation is on in the inverter; the export can then exceed the site limit.",
+                "nl": "Staat batterijsturing op afstand toe terwijl terugleverbegrenzing in de omvormer aanstaat; de teruglevering kan dan boven de ingestelde grens komen.",
+                "de": "Erlaubt die Fernsteuerung der Batterie, während die Einspeisebegrenzung im Wechselrichter aktiv ist; die Einspeisung kann dann das Standortlimit überschreiten.",
+                "fr": "Autorise le contrôle à distance de la batterie lorsque la limitation d'injection est active dans l'onduleur ; l'injection peut alors dépasser la limite du site.",
+                "es": "Permite el control remoto de la batería con la limitación de inyección activa en el inversor; la inyección puede superar entonces el límite del sitio.",
+                "it": "Consente il controllo remoto della batteria con la limitazione di immissione attiva nell'inverter; l'immissione può allora superare il limite del sito.",
+                "da": "Tillader fjernstyring af batteriet, mens leveringsbegrænsning er slået til i inverteren; leveringen kan så overstige anlæggets grænse.",
+                "sv": "Tillåter fjärrstyrning av batteriet medan inmatningsbegränsning är på i växelriktaren; inmatningen kan då överstiga anläggningens gräns.",
+                "no": "Tillater fjernstyring av batteriet mens innmatingsbegrensning er på i inverteren; innmatingen kan da overstige anleggets grense.",
+                "pl": "Zezwala na zdalne sterowanie akumulatorem przy włączonym ograniczeniu oddawania w falowniku; oddawanie może wtedy przekroczyć limit instalacji.",
+                "ru": "Разрешает удалённое управление аккумулятором при включённом ограничении отдачи в инверторе; отдача может тогда превысить лимит объекта.",
+                "ar": "يسمح بالتحكم عن بعد في البطارية أثناء تفعيل تحديد التصدير في العاكس؛ وقد يتجاوز التصدير حينها حد الموقع.",
+                "ko": "인버터의 송전 제한이 켜져 있어도 배터리 원격 제어를 허용합니다. 이 경우 송전량이 사이트 한도를 넘을 수 있습니다."
+              }
             }
           ]
         }
