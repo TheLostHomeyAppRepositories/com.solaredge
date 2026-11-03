@@ -79,5 +79,8 @@
   },
   "2.2.1": {
     "en": "Battery control also works without advanced power control. Added setting to ignore export limitation. The battery returns to its previous mode after Homey control. Improved Modbus discovery."
+  },
+  "2.3.0": {
+    "en": "Added battery mode Self-use, max. power. Charge from solar only now charges from spare solar. Minor other fixes and improvements."
   }
 }
