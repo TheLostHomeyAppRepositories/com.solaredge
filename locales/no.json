@@ -23,7 +23,6 @@
     "advancedPowerControlOff": "Batteristyring virker kanskje ikke. Spør installatøren din.",
     "exportLimitActive": "Batteristyring virker ikke mens innmatingsbegrensning er på. Se innstillingen 'Ignorer innmatingsbegrensning'.",
     "exportLimitIgnored": "Innmatingsbegrensning ignoreres.",
-    "meterRequired": "Denne modusen krever en SolarEdge-energimåler.",
     "socRange": "Reservekapasiteten må være 0–100 %.",
     "backupReserveRejected": "Inverteren godtok ikke reservekapasiteten.",
     "noCarConnected": "Ingen bil tilkoblet.",

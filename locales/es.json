@@ -23,7 +23,6 @@
     "advancedPowerControlOff": "Es posible que el control de la batería no funcione. Consulta a tu instalador.",
     "exportLimitActive": "El control de la batería no funciona mientras la limitación de inyección esté activa. Consulta el ajuste 'Ignorar la limitación de inyección'.",
     "exportLimitIgnored": "Se ignora la limitación de inyección.",
-    "meterRequired": "Este modo necesita un medidor de energía SolarEdge.",
     "socRange": "La reserva de respaldo debe ser 0–100 %.",
     "backupReserveRejected": "El inversor no aceptó la reserva de respaldo.",
     "noCarConnected": "No hay ningún coche conectado.",

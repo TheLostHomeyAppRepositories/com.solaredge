@@ -23,7 +23,6 @@
     "advancedPowerControlOff": "Batterijsturing werkt mogelijk niet. Vraag je installateur.",
     "exportLimitActive": "Batterijsturing werkt niet zolang terugleverbegrenzing aanstaat. Zie de instelling 'Terugleverbegrenzing negeren'.",
     "exportLimitIgnored": "Terugleverbegrenzing wordt genegeerd.",
-    "meterRequired": "Deze modus heeft een SolarEdge-energiemeter nodig.",
     "socRange": "De back-upreserve moet 0–100% zijn.",
     "backupReserveRejected": "De omvormer accepteerde de back-upreserve niet.",
     "noCarConnected": "Geen auto aangesloten.",

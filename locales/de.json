@@ -23,7 +23,6 @@
     "advancedPowerControlOff": "Die Batteriesteuerung funktioniert möglicherweise nicht. Frag deinen Installateur.",
     "exportLimitActive": "Die Batteriesteuerung funktioniert nicht, solange die Einspeisebegrenzung an ist. Siehe die Einstellung 'Einspeisebegrenzung ignorieren'.",
     "exportLimitIgnored": "Die Einspeisebegrenzung wird ignoriert.",
-    "meterRequired": "Dieser Modus benötigt einen SolarEdge-Energiezähler.",
     "socRange": "Die Notstromreserve muss 0–100 % betragen.",
     "backupReserveRejected": "Der Wechselrichter hat die Notstromreserve nicht übernommen.",
     "noCarConnected": "Kein Auto angeschlossen.",
