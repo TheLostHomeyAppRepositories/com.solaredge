@@ -23,6 +23,7 @@
     "advancedPowerControlOff": "Il controllo della batteria potrebbe non funzionare. Chiedi al tuo installatore.",
     "exportLimitActive": "Il controllo della batteria non funziona finché la limitazione di immissione è attiva. Vedi l'impostazione 'Ignora la limitazione di immissione'.",
     "exportLimitIgnored": "La limitazione di immissione viene ignorata.",
+    "meterRequired": "Questa modalità richiede un contatore di energia SolarEdge.",
     "socRange": "La riserva di backup deve essere 0–100%.",
     "backupReserveRejected": "L'inverter non ha accettato la riserva di backup.",
     "noCarConnected": "Nessuna auto collegata.",

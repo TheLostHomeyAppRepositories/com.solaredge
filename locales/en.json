@@ -23,6 +23,7 @@
     "advancedPowerControlOff": "Battery control may not work. Ask your installer.",
     "exportLimitActive": "Battery control does not work while export limitation is on. See the setting 'Ignore export limitation'.",
     "exportLimitIgnored": "Export limitation is ignored.",
+    "meterRequired": "This mode needs a SolarEdge energy meter.",
     "socRange": "The backup reserve must be 0–100%.",
     "backupReserveRejected": "The inverter did not accept the backup reserve.",
     "noCarConnected": "No car connected.",

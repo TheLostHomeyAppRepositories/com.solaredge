@@ -23,6 +23,7 @@
     "advancedPowerControlOff": "Le pilotage de la batterie risque de ne pas fonctionner. Demandez à votre installateur.",
     "exportLimitActive": "Le pilotage de la batterie ne fonctionne pas tant que la limitation d'injection est active. Voir le réglage « Ignorer la limitation d'injection ».",
     "exportLimitIgnored": "La limitation d'injection est ignorée.",
+    "meterRequired": "Ce mode nécessite un compteur d'énergie SolarEdge.",
     "socRange": "La réserve de secours doit être de 0 à 100 %.",
     "backupReserveRejected": "L'onduleur n'a pas accepté la réserve de secours.",
     "noCarConnected": "Aucune voiture branchée.",

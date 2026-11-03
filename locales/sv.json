@@ -23,6 +23,7 @@
     "advancedPowerControlOff": "Batteristyrningen fungerar kanske inte. Fråga din installatör.",
     "exportLimitActive": "Batteristyrningen fungerar inte medan inmatningsbegränsning är på. Se inställningen 'Ignorera inmatningsbegränsning'.",
     "exportLimitIgnored": "Inmatningsbegränsning ignoreras.",
+    "meterRequired": "Detta läge kräver en SolarEdge-energimätare.",
     "socRange": "Reservkapaciteten måste vara 0–100 %.",
     "backupReserveRejected": "Växelriktaren accepterade inte reservkapaciteten.",
     "noCarConnected": "Ingen bil ansluten.",

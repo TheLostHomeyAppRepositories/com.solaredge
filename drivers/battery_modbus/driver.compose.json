@@ -90,6 +90,24 @@
           }
         },
         {
+          "id": "self_use_limit",
+          "title": {
+            "en": "Self-use, max. power",
+            "nl": "Eigen verbruik, max. vermogen",
+            "de": "Eigenverbrauch, max. Leistung",
+            "fr": "Autoconsommation, puissance max.",
+            "es": "Autoconsumo, potencia máx.",
+            "it": "Autoconsumo, potenza max.",
+            "da": "Eget forbrug, maks. effekt",
+            "sv": "Egenanvändning, max. effekt",
+            "no": "Egetforbruk, maks. effekt",
+            "pl": "Autokonsumpcja, moc maks.",
+            "ru": "Собственное потребление, макс. мощность",
+            "ar": "الاستهلاك الذاتي، أقصى قدرة",
+            "ko": "자가 소비, 최대 출력"
+          }
+        },
+        {
           "id": "time_of_use",
           "title": {
             "en": "Time of use",

@@ -23,6 +23,7 @@
     "advancedPowerControlOff": "Batteristyring virker muligvis ikke. Spørg din installatør.",
     "exportLimitActive": "Batteristyring virker ikke, mens leveringsbegrænsning er slået til. Se indstillingen 'Ignorer leveringsbegrænsning'.",
     "exportLimitIgnored": "Leveringsbegrænsning ignoreres.",
+    "meterRequired": "Denne tilstand kræver en SolarEdge-energimåler.",
     "socRange": "Backupreserven skal være 0–100 %.",
     "backupReserveRejected": "Inverteren accepterede ikke backupreserven.",
     "noCarConnected": "Ingen bil tilsluttet.",

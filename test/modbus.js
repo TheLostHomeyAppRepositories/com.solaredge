@@ -417,9 +417,21 @@ const CASES = [
         check(holding[0xe004] === 1, `${name}: a charge limit took back remote control (${holding[0xe004]})`);
         holding[0xe004] = 4; // eslint-disable-line no-param-reassign
         await act(device, { target_power_mode: 'pv_charge_only' });
-        check(holding[0xe004] === 4 && holding[0xe00d] === 1 && floatAt(holding, 0xe00e) === 2000, `${name}: pv charge only ${holding[0xe00d]} ${floatAt(holding, 0xe00e)}`);
+        check(device.detected.meter === true, `${name}: meter ${device.detected.meter}`);
+        check(holding[0xe004] === 4 && holding[0xe00d] === 7 && floatAt(holding, 0xe00e) === 2000 && floatAt(holding, 0xe010) === 0,
+          `${name}: pv charge only ${holding[0xe00d]} ${floatAt(holding, 0xe00e)} ${floatAt(holding, 0xe010)}`);
         await device.poll();
         check(device.getCapabilityValue('target_power_mode') === 'pv_charge_only', `${name}: mode ${device.getCapabilityValue('target_power_mode')}`);
+        await device.runAction('powerLimit', { direction: 'discharge', watts: 1200 });
+        await act(device, { target_power_mode: 'self_use_limit' });
+        check(holding[0xe00d] === 7 && floatAt(holding, 0xe010) === 1200, `${name}: self-use max. power ${holding[0xe00d]} ${floatAt(holding, 0xe010)}`);
+        // without a meter: command 1, and no self-consumption
+        await device.setStoreValue('detected', { ...device.detected, meter: false });
+        await act(device, { target_power_mode: 'pv_charge_only' });
+        check(holding[0xe00d] === 1, `${name}: pv charge only without a meter ${holding[0xe00d]}`);
+        const noMeter = await act(device, { target_power_mode: 'self_use_limit' });
+        check(noMeter?.message === device.homey.__('errors.meterRequired'), `${name}: self-use max. power without a meter: ${noMeter?.message}`);
+        await device.setStoreValue('detected', { ...device.detected, meter: true });
         await device.runAction('powerLimit', { direction: 'discharge', watts: 0 });
         await act(device, { target_power: -1500 });
         check(holding[0xe00d] === 0, `${name}: discharge limit 0 still discharges (${holding[0xe00d]})`);

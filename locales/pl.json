@@ -23,6 +23,7 @@
     "advancedPowerControlOff": "Sterowanie akumulatorem może nie działać. Zapytaj instalatora.",
     "exportLimitActive": "Sterowanie akumulatorem nie działa, gdy włączone jest ograniczenie oddawania. Zobacz ustawienie 'Ignoruj ograniczenie oddawania'.",
     "exportLimitIgnored": "Ograniczenie oddawania jest ignorowane.",
+    "meterRequired": "Ten tryb wymaga licznika energii SolarEdge.",
     "socRange": "Rezerwa awaryjna musi wynosić 0–100%.",
     "backupReserveRejected": "Falownik nie zaakceptował rezerwy awaryjnej.",
     "noCarConnected": "Brak podłączonego samochodu.",
