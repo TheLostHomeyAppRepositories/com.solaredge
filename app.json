@@ -2184,6 +2184,24 @@
                 "ar": "الشحن من الطاقة الشمسية فقط",
                 "ko": "태양광으로만 충전"
               }
+            },
+            {
+              "id": "external",
+              "title": {
+                "en": "Other control",
+                "nl": "Andere sturing",
+                "de": "Andere Steuerung",
+                "fr": "Autre pilotage",
+                "es": "Otro control",
+                "it": "Altro controllo",
+                "da": "Anden styring",
+                "sv": "Annan styrning",
+                "no": "Annen styring",
+                "pl": "Inne sterowanie",
+                "ru": "Другое управление",
+                "ar": "تحكم آخر",
+                "ko": "다른 제어"
+              }
             }
           ]
         },

@@ -415,7 +415,13 @@ const CASES = [
         holding[0xe004] = 1; // eslint-disable-line no-param-reassign
         await device.runAction('powerLimit', { direction: 'charge', watts: 2000 });
         check(holding[0xe004] === 1, `${name}: a charge limit took back remote control (${holding[0xe004]})`);
+        // ... and then another takes it: shown as 'external', which cannot be chosen
+        await device.poll();
         holding[0xe004] = 4; // eslint-disable-line no-param-reassign
+        await device.poll();
+        check(device.getCapabilityValue('target_power_mode') === 'external', `${name}: remote control by another shows ${device.getCapabilityValue('target_power_mode')}`);
+        check((await act(device, { target_power_mode: 'external' }))?.message === device.homey.__('errors.notSupported') && holding[0xe004] === 4,
+          `${name}: 'external' was accepted (storage mode ${holding[0xe004]})`);
         await act(device, { target_power_mode: 'pv_charge_only' });
         check(holding[0xe004] === 4 && holding[0xe00d] === 7 && floatAt(holding, 0xe010) === 0, `${name}: pv charge only ${holding[0xe00d]} ${floatAt(holding, 0xe010)}`);
         await device.poll();
