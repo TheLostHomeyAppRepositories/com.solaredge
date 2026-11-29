@@ -82,5 +82,8 @@
   },
   "2.3.0": {
     "en": "Added battery mode Self-use, max. power. Charge from solar only now charges from spare solar. Minor other fixes and improvements."
+  },
+  "2.3.1": {
+    "en": "Poll interval is now the same for all Modbus devices on one connection. Better logging of SolarEdge connection limits. Minor fixes."
   }
 }
