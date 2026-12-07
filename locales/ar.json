@@ -6,6 +6,7 @@
     "unreachable": "تعذر الوصول إلى SolarEdge.",
     "api": "خطأ في SolarEdge",
     "notLoggedIn": "لم يتم تسجيل الدخول.",
+    "noSites": "لم يتم العثور على أي منظومة. استخدم حسابك في تطبيق mySolarEdge.",
     "deviceNotFound": "لم يتم العثور على الجهاز في هذا الموقع.",
     "reAddDevice": "احذف هذا الجهاز ثم أضفه مرة أخرى للحصول على قيم kWh.",
     "hostRequired": "أدخل عنوان IP.",

@@ -6,6 +6,7 @@
     "unreachable": "SolarEdge kan ikke nås.",
     "api": "SolarEdge-fejl",
     "notLoggedIn": "Ikke logget ind.",
+    "noSites": "Intet anlæg fundet. Brug din konto fra mySolarEdge-appen.",
     "deviceNotFound": "Enheden blev ikke fundet på dette anlæg.",
     "reAddDevice": "Fjern denne enhed, og tilføj den igen for at få kWh-værdier.",
     "hostRequired": "Indtast en IP-adresse.",
