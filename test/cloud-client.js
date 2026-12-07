@@ -94,6 +94,11 @@ const server = http.createServer((req, res) => {
         res.end('legacy api');
         return;
       }
+      if (form.get('password') === 'bad-request') {
+        res.writeHead(400, { 'Content-Type': 'text/html' });
+        res.end(`<html><head><style>p{}</style><script>x()</script></head><body><p>Account ${form.get('username')} must reset its password.</p></body></html>`);
+        return;
+      }
       if (form.get('password') === 'mfa') {
         res.writeHead(302, { Location: '/mfa?session=1' });
         res.end();
@@ -210,6 +215,13 @@ test('a redirect elsewhere (second factor) is LOGIN_REFUSED', async () => {
 test('an unexpected status (410) is LOGIN_REFUSED, not a wrong password', async () => {
   const client = newClient('gone');
   await assert.rejects(client.login(), (error) => error.code === 'LOGIN_REFUSED');
+});
+
+test('a refused login logs the start of its page as text, without the username', async () => {
+  const logged = [];
+  const client = new SolarEdgeCloudClient({ username: 'user@example.com', password: 'bad-request', log: (line) => logged.push(line) });
+  await assert.rejects(client.login(), (error) => error.code === 'LOGIN_REFUSED');
+  assert.deepEqual(logged, ['login answered 400: Account *** must reset its password.']);
 });
 
 test('a code exchange without an answer is an outage, not a refused login', async () => {
