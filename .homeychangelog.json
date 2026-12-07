@@ -85,5 +85,8 @@
   },
   "2.3.1": {
     "en": "Poll interval is now the same for all Modbus devices on one connection. Better logging of SolarEdge connection limits. Minor fixes."
+  },
+  "2.3.2": {
+    "en": "No connection alarm when only part of the site is offline. Longer Modbus timeout for slow inverters. Clear message when an account has no installation. Minor other fixes and improvements."
   }
 }
