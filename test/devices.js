@@ -28,6 +28,8 @@ along with com.solaredge.  If not, see <http://www.gnu.org/licenses/>.
 const fs = require('node:fs');
 const path = require('node:path');
 const { manifest } = require('./harness');
+const helpers = require('../lib/deviceHelpers');
+const userErrorText = require('../lib/userErrorText');
 
 const ROOT = path.join(__dirname, '..');
 const { responses } = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'ev-charger-devices.json'), 'utf8'));
@@ -109,6 +111,59 @@ const monotonic = async () => {
   // a fall holds the total for one reading and counts once the next is low too (3, 5: by 7; 1, 1:
   // by 5); a single low reading (0) is held and not counted
   check(JSON.stringify(results) === JSON.stringify([10, 12, 12, 12, 13, 13, 13, 13, 13, 14]), `monotonic: ${JSON.stringify(results)}`);
+};
+
+// once above 0, a reading of 0 is no reading, also twice in a row
+const monotonicZero = async () => {
+  const device = newDevice('battery', {}, {});
+  const results = [];
+  for (const reading of [10, 0, 0, 1]) results.push(await device.monotonic('test', reading)); // eslint-disable-line no-await-in-loop
+  check(JSON.stringify(results) === JSON.stringify([10, 10, 10, 10]), `monotonic zero: ${JSON.stringify(results)}`);
+};
+
+// a restart between rebase()'s two store writes leaves the total where it was, rising or falling
+const rebaseRestart = async () => {
+  const capability = 'meter_power.charged';
+  for (const [from, to] of [[10, 20], [20, 10]]) {
+    const device = newDevice('battery', {}, {});
+    device.values[capability] = await helpers.monotonic(device, capability, from); // eslint-disable-line no-await-in-loop
+    let writes = 0;
+    const { setStoreValue } = device;
+    device.setStoreValue = async (key, value) => {
+      writes += 1;
+      if (writes > 1) throw new Error('killed');
+      return setStoreValue.call(device, key, value);
+    };
+    await helpers.rebase(device, capability, to).catch(() => {}); // eslint-disable-line no-await-in-loop
+    const restarted = newDevice('battery', {}, {});
+    restarted.store = device.store;
+    restarted.values[capability] = device.values[capability];
+    const after = [];
+    for (let i = 0; i < 3; i += 1) after.push(await helpers.monotonic(restarted, capability, to)); // eslint-disable-line no-await-in-loop
+    check(after.every((total) => total === from), `rebase ${from} -> ${to} after a restart: ${JSON.stringify(after)}`);
+  }
+};
+
+// saveCounters writes nothing for a deleted device
+const saveDeleted = async () => {
+  const device = newDevice('battery', {}, {});
+  await device.monotonic('test', 10);
+  await device.monotonic('test', 11);
+  device.store = {};
+  device.deleted = true;
+  await helpers.saveCounters(device);
+  check(!('testLast' in device.store), `saveCounters on a deleted device: ${JSON.stringify(device.store)}`);
+};
+
+// an account without sites, or an answer without them, is NO_SITES
+const noSites = async () => {
+  const Driver = require(path.join(ROOT, 'drivers', 'inverter', 'driver.js')); // eslint-disable-line import/no-dynamic-require, global-require
+  const driver = new Driver();
+  driver.homey = { __: (key) => key };
+  for (const sites of [{}, undefined]) {
+    const error = await driver.listDevices({ getSites: async () => sites }).catch((err) => err); // eslint-disable-line no-await-in-loop
+    check(error?.code === 'NO_SITES' && userErrorText(driver.homey, error) === 'errors.noSites', `no sites (${JSON.stringify(sites)}): ${error?.code} ${error?.message}`);
+  }
 };
 
 const batteryKwh = async () => {
@@ -355,8 +410,50 @@ const nightAlarm = async () => {
   }
 };
 
+// PARTIAL: an alarm on an inverter device only when one of its own inverters stopped uploading
+const partialAlarm = async () => {
+  const now = Date.parse('2026-10-15T18:02:28Z');
+  const lastUpload = Date.parse('2026-10-15T16:55:28Z');
+  const cases = [
+    ['own inverter uploading', now - 60 * 1000, 1040, false],
+    ['own inverter cut off while producing', lastUpload, 1040, true],
+    ['own inverter asleep', lastUpload, 0, false],
+  ];
+  const RealNow = Date.now;
+  try {
+    Date.now = () => now;
+    for (const [name, measured, power, alarm] of cases) {
+      const device = newDevice('inverter', {}, {
+        getSiteEquipment: async () => ({ inverters: { details: [{ serialNumbers: ['I1'] }] } }),
+        getInvertersInformation: async () => ({
+          serialToLiveData: { I1: { lastMeasurement: new Date(measured).toISOString(), inverterStatus: 'production', pAc_W: power } },
+        }),
+        getSites: async () => ({ 1: { id: 1, timezone: 'UTC' } }),
+        getSiteEnergyByInverter: async () => ({ inverters: [] }),
+        getSiteCommunication: async () => ({ connectivityStatus: 'PARTIAL' }),
+        getSiteAlerts: async () => ({ totalAlertsCount: 0, topAlerts: [] }),
+      });
+      await device.updateSiteAlarms(); // eslint-disable-line no-await-in-loop
+      check(device.values.alarm_connectivity === alarm, `PARTIAL, ${name}: alarm_connectivity ${device.values.alarm_connectivity}`);
+    }
+    const meter = newDevice('meter', {}, {
+      getSiteCommunication: async () => ({ connectivityStatus: 'PARTIAL' }),
+      getSiteAlerts: async () => ({ totalAlertsCount: 0, topAlerts: [] }),
+    });
+    await meter.updateSiteAlarms();
+    check(meter.values.alarm_connectivity === false, `PARTIAL, meter: alarm_connectivity ${meter.values.alarm_connectivity}`);
+  } finally {
+    Date.now = RealNow;
+  }
+};
+
 (async () => {
   await nightAlarm();
+  await partialAlarm();
+  await monotonicZero();
+  await rebaseRestart();
+  await saveDeleted();
+  await noSites();
   await evCharger();
   await loadControllers();
   await monotonic();
@@ -373,7 +470,8 @@ const nightAlarm = async () => {
     failures.forEach((failure) => console.error(`  ${failure}`));
     process.exitCode = 1;
   } else {
-    console.log(`OK - devices: ${Object.keys(responses).length} EV charger states, 2 load controllers, monotonic counters, battery kWh+totals, inverter split/status/refused serials, °F, night alarm`);
+    console.log(`OK - devices: ${Object.keys(responses).length} EV charger states, 2 load controllers, monotonic counters, battery kWh+totals, `
+      + 'inverter split/status/refused serials, °F, night and PARTIAL alarm, zero readings, rebase restart, deleted save, no sites');
   }
 })().catch((error) => {
   console.error(error);

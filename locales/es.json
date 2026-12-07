@@ -6,7 +6,7 @@
     "unreachable": "No se puede conectar con SolarEdge.",
     "api": "Error de SolarEdge",
     "notLoggedIn": "No has iniciado sesión.",
-    "noSites": "No se encontró ninguna instalación. Usa tu cuenta de la app mySolarEdge.",
+    "noSites": "No se encontró ninguna instalación en esta cuenta.",
     "deviceNotFound": "Dispositivo no encontrado en este sitio.",
     "reAddDevice": "Elimina este dispositivo y vuelve a añadirlo para obtener los valores de kWh.",
     "hostRequired": "Introduce una dirección IP.",

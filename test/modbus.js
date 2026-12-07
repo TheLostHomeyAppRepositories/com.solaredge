@@ -862,8 +862,31 @@ const rediscovery = async () => {
   }
 };
 
+// pairing starts no follower probe that could end past its deadline (Homey ends list_devices at 30 s)
+const pairDeadline = async () => {
+  const driver = loadDriver('inverter_modbus');
+  await driver.onInit();
+  const RealNow = Date.now;
+  let now = RealNow();
+  const calls = [];
+  driver.findUnitDevices = async (endpoint) => {
+    calls.push(endpoint.unitId);
+    now += endpoint.unitId === 1 ? 20000 : 1000; // a slow leader
+    return [{ unitId: endpoint.unitId }];
+  };
+  try {
+    Date.now = () => now;
+    const devices = await driver.findDevicesAt({ host: '127.0.0.1', port: 1502, unitId: 1 });
+    check(JSON.stringify(calls) === '[1]' && devices.length === 1, `pair deadline: units probed ${JSON.stringify(calls)}`);
+  } finally {
+    Date.now = RealNow;
+    driver.homey.app.pool.entries.clear();
+  }
+};
+
 (async () => {
   kebaIdentity();
+  await pairDeadline();
   await unitChecks();
   await discovery();
   await rediscovery();

@@ -22,7 +22,7 @@ along with com.solaredge.  If not, see <http://www.gnu.org/licenses/>.
 const CommonDevice = require('../../lib/common_device');
 const { dateIn } = require('../../lib/deviceHelpers');
 const finite = require('../../lib/finite');
-const { isAsleep } = require('../../lib/inverterSleep');
+const { isAsleep, isSilent } = require('../../lib/inverterSleep');
 
 // energyOverview time period -> capability (energy in Wh)
 const ENERGY_CAPABILITIES = {
@@ -400,14 +400,29 @@ module.exports = class SolarEdgeInverterDevice extends CommonDevice {
    */
   async offlineExpected() {
     try {
-      if (this.live) return this.asleep(this.live);
-      const serials = await this.inverterSerials();
-      if (!serials.length) return false;
-      return this.asleep(pick((await invertersInformation(this.client, serials))?.serialToLiveData, await this.ownSerials()));
+      return this.asleep(await this.ownLive());
     } catch (error) {
       this.error(`Error Fetching Inverter Sleep: ${error.message}`);
       return false;
     }
+  }
+
+  /** At PARTIAL: whether one of this device's own inverters stopped uploading. */
+  async partialOffline() {
+    try {
+      return isSilent(await this.ownLive(), { cadenceMs: this.homey.app?.uploadCadence?.(this.client) });
+    } catch (error) {
+      this.error(`Error Fetching Inverter Sleep: ${error.message}`);
+      return false;
+    }
+  }
+
+  /** The live data of this device's own inverters: this tick's, else fetched; empty when there are none. */
+  async ownLive() {
+    if (this.live) return this.live;
+    const serials = await this.inverterSerials();
+    if (!serials.length) return [];
+    return pick((await invertersInformation(this.client, serials))?.serialToLiveData, await this.ownSerials());
   }
 
   /**

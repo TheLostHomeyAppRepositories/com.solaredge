@@ -6,7 +6,7 @@
     "unreachable": "SolarEdge is niet bereikbaar.",
     "api": "SolarEdge-fout",
     "notLoggedIn": "Niet ingelogd.",
-    "noSites": "Geen installatie gevonden. Gebruik je account van de mySolarEdge-app.",
+    "noSites": "Geen installatie gevonden op dit account.",
     "deviceNotFound": "Apparaat niet gevonden op deze site.",
     "reAddDevice": "Verwijder dit apparaat en voeg het opnieuw toe voor kWh-waarden.",
     "hostRequired": "Voer een IP-adres in.",

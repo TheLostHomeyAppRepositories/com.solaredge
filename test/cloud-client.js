@@ -96,12 +96,14 @@ const server = http.createServer((req, res) => {
       }
       if (form.get('password') === 'bad-request') {
         res.writeHead(400, { 'Content-Type': 'text/html' });
-        res.end(`<html><head><style>p{}</style><script>x()</script></head><body><p>Account ${form.get('username')} must reset its password.</p></body></html>`);
+        const upper = form.get('username').toUpperCase().replace('@', '&#64;');
+        const echoes = `<p>${upper}, ${encodeURIComponent(form.get('username'))}</p>`;
+        res.end(`<html><head><style>p{}</style><script>x()</script></head><body><p>Account ${form.get('username')} must reset its password.</p>${echoes}</body></html>`);
         return;
       }
       if (form.get('password') === 'mfa') {
         res.writeHead(302, { Location: '/mfa?session=1' });
-        res.end();
+        res.end('Found. Redirecting to /mfa?session=1');
         return;
       }
       if (form.get('password') !== 'secret' || form.get('csrf') !== 'csrf1'
@@ -219,9 +221,17 @@ test('an unexpected status (410) is LOGIN_REFUSED, not a wrong password', async 
 
 test('a refused login logs the start of its page as text, without the username', async () => {
   const logged = [];
-  const client = new SolarEdgeCloudClient({ username: 'user@example.com', password: 'bad-request', log: (line) => logged.push(line) });
+  const client = new SolarEdgeCloudClient({ username: 'user@example.com', password: 'bad-request', error: (line) => logged.push(line) });
   await assert.rejects(client.login(), (error) => error.code === 'LOGIN_REFUSED');
-  assert.deepEqual(logged, ['login answered 400: Account *** must reset its password.']);
+  assert.deepEqual(logged, ['login answered 400: Account *** must reset its password. ***, ***']);
+});
+
+test('a refused login that redirects logs no body', async () => {
+  const logged = [];
+  const client = new SolarEdgeCloudClient({ username: 'user@example.com', password: 'mfa', error: (line) => logged.push(line) });
+  await assert.rejects(client.login(), (error) => error.code === 'LOGIN_REFUSED');
+  assert.equal(logged.length, 1);
+  assert.ok(!logged[0].includes('session'), logged[0]);
 });
 
 test('a code exchange without an answer is an outage, not a refused login', async () => {
