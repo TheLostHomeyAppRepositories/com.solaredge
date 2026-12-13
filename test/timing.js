@@ -62,7 +62,7 @@ const app = new App();
 app.homey = homey;
 app.log = () => {};
 app.pollers = new Map();
-const client = { backoffUntil: 0 };
+const client = { pausedUntil: 0 };
 
 const RealNow = Date.now;
 Date.now = () => now;
@@ -102,7 +102,7 @@ app.noteSnapshot(client, 'INV1', at28 + PERIOD_MS);
 check(poller.marginMs === MARGIN_MS + 10000 && poller.judgePending, 'a stale measurement changed the margin');
 
 // a site that uploads every 15 minutes: ticks without new data in between do not judge
-const slow = { backoffUntil: 0 };
+const slow = { pausedUntil: 0 };
 app.setPollInterval(slow, 10);
 const slowPoller = app.pollers.get(slow);
 Date.now = () => at28 + MARGIN_MS;

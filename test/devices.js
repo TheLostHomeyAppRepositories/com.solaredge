@@ -400,10 +400,22 @@ const nightAlarm = async () => {
         getSiteCommunication: async () => ({ connectivityStatus: 'OFFLINE' }),
         getSiteAlerts: async () => ({ totalAlertsCount: 0, topAlerts: [] }),
       });
-      await device.updateInverterDetails(); // eslint-disable-line no-await-in-loop
-      await device.updateSiteAlarms(); // eslint-disable-line no-await-in-loop
+      device.client.getSitePowerflow = async () => ({});
+      device.energyPending = true;
+      device.error = () => {}; // updateEnergy: no energy endpoints here
+      await device.onPoll(); // eslint-disable-line no-await-in-loop
       check(device.values.alarm_connectivity === alarm, `${name}: alarm_connectivity ${device.values.alarm_connectivity}`);
       check(device.values.inverter_status === status, `${name}: inverter_status ${device.values.inverter_status}`);
+      const gone = name === 'silent for over a day';
+      check(device.available === !gone, `${name}: ${device.available ? 'available' : 'unavailable'}`);
+      // a failed read keeps the verdict; past the tick's shared answer
+      Date.now = () => now + 2 * 60 * 1000;
+      device.client.getInvertersInformation = async () => {
+        throw Error('fetch failed');
+      };
+      device.energyPending = true;
+      await device.onPoll(); // eslint-disable-line no-await-in-loop
+      check(device.available === !gone, `${name}, failed read: ${device.available ? 'available' : 'unavailable'}`);
     }
   } finally {
     Date.now = RealNow;

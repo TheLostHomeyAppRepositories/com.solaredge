@@ -862,6 +862,57 @@ const rediscovery = async () => {
   }
 };
 
+/**
+ * An unreachable inverter shows 0 W. Asleep at (next to) 0 W it stays available with status sleeping;
+ * at power, with a fault or with a battery it goes unavailable and keeps its status. A warning left
+ * from before a restart is cleared by the first good poll.
+ */
+const outageChecks = async () => {
+  const DeviceClass = require(path.join(ROOT, 'drivers', 'inverter_modbus', 'device.js')); // eslint-disable-line import/no-dynamic-require, global-require
+  const { manifest: driverManifest } = loadDriver('inverter_modbus');
+  const unreachable = async ({ power, alarm = false, detected = {} }) => {
+    const device = new DeviceClass({ driverManifest, data: { id: 'X' }, settings: { host: '127.0.0.1' } });
+    device.store = { detected };
+    device.blocks = [];
+    device.failures = 0;
+    device.client = {};
+    device.rediscover = async () => {};
+    device.readBlocks = async () => {
+      throw Error('connect ECONNREFUSED');
+    };
+    device.values.measure_power = power;
+    device.values.alarm_problem = alarm;
+    device.values.inverter_status = alarm ? 'fault' : 'production';
+    for (let i = 0; i < 3; i += 1) await device.poll(); // eslint-disable-line no-await-in-loop
+    return device;
+  };
+  const night = await unreachable({ power: 10 });
+  check(night.available && night.getCapabilityValue('measure_power') === 0 && night.getCapabilityValue('inverter_status') === 'sleeping'
+    && night.getStoreValue('outage')?.asleep === true, `outage: asleep is ${night.available ? 'available' : 'unavailable'}, ${night.getCapabilityValue('inverter_status')}`);
+  for (const [name, args] of Object.entries({ 'at power': { power: 4000 }, fault: { power: 0, alarm: true }, battery: { power: 0, detected: { hasBattery: true } } })) {
+    const device = await unreachable(args); // eslint-disable-line no-await-in-loop
+    check(!device.available && device.getCapabilityValue('measure_power') === 0 && device.getCapabilityValue('inverter_status') !== 'sleeping',
+      `outage ${name}: ${device.available ? 'available' : 'unavailable'}, ${device.getCapabilityValue('measure_power')} W, ${device.getCapabilityValue('inverter_status')}`);
+  }
+  const detected = pointMap.inverter_modbus.detect(new Map(), {}, 0, new Set());
+  check(detected.hasBattery === false, `outage: an inverter without batteries has hasBattery ${detected.hasBattery}`);
+
+  // Homey keeps a warning across restarts: the first poll without missing blocks clears it
+  const restarted = new DeviceClass({ driverManifest, data: { id: 'X' }, settings: { host: '127.0.0.1' } });
+  restarted.warning = 'Some values do not update.';
+  restarted.blocks = [];
+  await restarted.warnMissingBlocks();
+  check(restarted.warning === null, `warning: a warning from before a restart stays (${restarted.warning})`);
+  // a failed write is tried again
+  restarted.setWarning = async () => {
+    throw Error('busy');
+  };
+  await restarted.showWarning('control', 'a');
+  delete restarted.setWarning;
+  await restarted.showWarning('control', 'a');
+  check(restarted.warning === 'a', `warning: a failed write is not retried (${restarted.warning})`);
+};
+
 // pairing starts no follower probe that could end past its deadline (Homey ends list_devices at 30 s)
 const pairDeadline = async () => {
   const driver = loadDriver('inverter_modbus');
@@ -887,6 +938,7 @@ const pairDeadline = async () => {
 (async () => {
   kebaIdentity();
   await pairDeadline();
+  await outageChecks();
   await unitChecks();
   await discovery();
   await rediscovery();

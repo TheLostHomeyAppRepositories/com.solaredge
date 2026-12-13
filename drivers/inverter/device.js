@@ -297,9 +297,10 @@ module.exports = class SolarEdgeInverterDevice extends CommonDevice {
       await this.updateSiteAlarms().catch((error) => this.error(`Error Fetching Site Alarms: ${error.message}`));
     }
 
-    // available at night too (solarProduction inactive): unavailable made Homey Energy chart a
-    // made-up 120 W for the solar panel (SHS 13.5.5+, forum #114); silent for over a day: unavailable
-    if (this.live && isGone(this.live)) await this.setUnavailable(this.homey.__('errors.noData'));
+    // available at night: unavailable makes Homey Energy chart a made-up power; silent over a day: unavailable.
+    // Judged on the last live data read: a failed read keeps the verdict
+    if (this.live) this.gone = isGone(this.live);
+    if (this.gone) await this.setUnavailable(this.homey.__('errors.noData'));
     else await this.setAvailable();
   }
 

@@ -65,14 +65,19 @@ module.exports = class SolarEdgeApp extends Homey.App {
       log: (...args) => this.log('[client]', ...args),
       error: (...args) => this.error('[client]', ...args),
       onRefreshToken: (token) => this.storeRefreshToken(wrapped, token),
-      onRateLimit: () => this.notifyRateLimit(),
+      onRateLimit: (retryAfterUntil) => this.notifyRateLimit(retryAfterUntil),
+      // the rate limit is per IP address, so one deadline for all accounts
+      retryAfterUntil: Number(this.homey.settings.get('retryAfterUntil')) || 0,
     });
     wrapped = capture.wrap(client, (line) => this.log(line));
     return wrapped;
   }
 
-  /** On Homey Cloud a timeline note on a rate limit, at most once a day. */
-  notifyRateLimit() {
+  /** Keep the Retry-After deadline across restarts; on Homey Cloud a timeline note, at most once a day. */
+  notifyRateLimit(retryAfterUntil) {
+    if (retryAfterUntil > (Number(this.homey.settings.get('retryAfterUntil')) || 0)) {
+      this.homey.settings.set('retryAfterUntil', retryAfterUntil);
+    }
     if (this.homey.platform !== 'cloud') return;
     const last = Number(this.homey.settings.get('rateLimitNotifiedAt')) || 0;
     if (Date.now() - last < RATE_LIMIT_NOTIFICATION_INTERVAL) return;
@@ -206,9 +211,9 @@ module.exports = class SolarEdgeApp extends Homey.App {
     this.pollers.delete(client);
   }
 
-  /** Emit a tick for the account's devices; skipped while the client backs off after failures. */
+  /** Emit a tick for the account's devices; skipped while the client backs off after failures or a rate limit. */
   tick(client, { energy = false } = {}) {
-    if (Date.now() < client.backoffUntil) return;
+    if (Date.now() < client.pausedUntil) return;
     this.homey.emit(POLL_EVENT, client, { energy });
   }
 

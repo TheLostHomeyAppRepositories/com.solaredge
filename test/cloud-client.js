@@ -448,14 +448,30 @@ test('a 429 pauses the account for its Retry-After and is reported', async () =>
   const started = Date.now();
   await assert.rejects(client.request({ url: 'https://monitoring.solaredge.com/limited?after=1800', errorText: 'x' }), (error) => error.status === 429);
   assert.equal(reported, 1);
-  assert.ok(client.backoffUntil >= started + 1800 * 1000);
-  client.backoffUntil = 0;
+  assert.ok(client.pausedUntil >= started + 1800 * 1000);
+  // a success of another request does not lift it
+  await client.getSites();
+  assert.ok(client.pausedUntil >= started + 1800 * 1000);
+  client.retryAfterUntil = 0;
   const date = new Date(Date.now() + 600 * 1000).toUTCString();
   await client.request({ url: `https://monitoring.solaredge.com/limited?after=${encodeURIComponent(date)}`, errorText: 'x' }).catch(() => {});
-  assert.ok(client.backoffUntil > Date.now() + 500 * 1000);
+  assert.ok(client.pausedUntil > Date.now() + 500 * 1000);
+  client.retryAfterUntil = 0;
   client.backoffUntil = 0;
   await client.request({ url: 'https://monitoring.solaredge.com/limited', errorText: 'x' }).catch(() => {});
-  assert.ok(client.backoffUntil > Date.now() && client.backoffUntil <= Date.now() + SolarEdgeCloudClient.BACKOFF_MAX);
+  assert.ok(client.pausedUntil > Date.now() && client.pausedUntil <= Date.now() + SolarEdgeCloudClient.BACKOFF_MAX);
+  // kept across a restart; a throwing callback does not replace the 429
+  const restored = new SolarEdgeCloudClient({
+    username: 'user@example.com',
+    password: 'secret',
+    retryAfterUntil: started + 1800 * 1000,
+    onRateLimit: () => {
+      throw Error('callback');
+    },
+  });
+  assert.equal(restored.pausedUntil, started + 1800 * 1000);
+  await restored.login();
+  await assert.rejects(restored.request({ url: 'https://monitoring.solaredge.com/limited', errorText: 'x' }), (error) => error.status === 429);
 });
 
 test('one failing endpoint while others answer is no outage', async () => {

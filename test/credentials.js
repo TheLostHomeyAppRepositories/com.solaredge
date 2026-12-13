@@ -45,7 +45,7 @@ const check = (condition, message) => {
 const newApp = () => {
   const app = new SolarEdgeApp();
   const devices = [];
-  app.homey = { drivers: { getDrivers: () => ({ inverter: { getDevices: () => devices } }) } };
+  app.homey = { drivers: { getDrivers: () => ({ inverter: { getDevices: () => devices } }) }, settings: new Map() };
   app.clients = new Map();
   app.startPolling = () => {};
   app.error = (error) => failures.push(`app error: ${error?.message ?? error}`);
