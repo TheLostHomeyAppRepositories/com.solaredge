@@ -4,6 +4,8 @@
     "loginRefused": "رفض SolarEdge تسجيل الدخول. سيحاول التطبيق مرة أخرى لاحقًا.",
     "timeout": "لم يستجب SolarEdge في الوقت المحدد.",
     "unreachable": "تعذر الوصول إلى SolarEdge.",
+    "rateLimited": "يتلقى SolarEdge طلبات كثيرة جدًا. سيحاول التطبيق مرة أخرى لاحقًا.",
+    "rateLimitedCloud": "يحظر SolarEdge الطلبات من Homey Cloud. يرجى التواصل مع دعم SolarEdge لحل المشكلة.",
     "noData": "لا توجد بيانات من العاكس منذ أكثر من يوم.",
     "api": "خطأ في SolarEdge",
     "notLoggedIn": "لم يتم تسجيل الدخول.",

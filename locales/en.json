@@ -4,6 +4,8 @@
     "loginRefused": "SolarEdge refused the login. The app tries again later.",
     "timeout": "SolarEdge did not respond in time.",
     "unreachable": "SolarEdge cannot be reached.",
+    "rateLimited": "SolarEdge is getting too many requests. The app tries again later.",
+    "rateLimitedCloud": "SolarEdge blocks requests from Homey Cloud. Please contact SolarEdge support to fix this.",
     "noData": "No data from the inverter for over a day.",
     "api": "SolarEdge error",
     "notLoggedIn": "Not logged in.",

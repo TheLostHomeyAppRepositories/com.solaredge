@@ -147,6 +147,12 @@ const server = http.createServer((req, res) => {
       json(503, {});
       return;
     }
+    if (req.url.startsWith('/limited')) {
+      const retryAfter = new URL(req.url, 'http://local').searchParams.get('after');
+      res.writeHead(429, retryAfter ? { 'Retry-After': retryAfter } : {});
+      res.end();
+      return;
+    }
     if (req.url === '/slow') {
       setTimeout(() => json(200, {}), 1000);
       return;
@@ -427,6 +433,29 @@ test('an outage pauses the account; failures of one tick count once; a success r
   await client.getSites();
   assert.equal(client._outages, 0);
   assert.equal(client.backoffUntil, 0);
+});
+
+test('a 429 pauses the account for its Retry-After and is reported', async () => {
+  let reported = 0;
+  const client = new SolarEdgeCloudClient({
+    username: 'user@example.com',
+    password: 'secret',
+    onRateLimit: () => {
+      reported += 1;
+    },
+  });
+  await client.login();
+  const started = Date.now();
+  await assert.rejects(client.request({ url: 'https://monitoring.solaredge.com/limited?after=1800', errorText: 'x' }), (error) => error.status === 429);
+  assert.equal(reported, 1);
+  assert.ok(client.backoffUntil >= started + 1800 * 1000);
+  client.backoffUntil = 0;
+  const date = new Date(Date.now() + 600 * 1000).toUTCString();
+  await client.request({ url: `https://monitoring.solaredge.com/limited?after=${encodeURIComponent(date)}`, errorText: 'x' }).catch(() => {});
+  assert.ok(client.backoffUntil > Date.now() + 500 * 1000);
+  client.backoffUntil = 0;
+  await client.request({ url: 'https://monitoring.solaredge.com/limited', errorText: 'x' }).catch(() => {});
+  assert.ok(client.backoffUntil > Date.now() && client.backoffUntil <= Date.now() + SolarEdgeCloudClient.BACKOFF_MAX);
 });
 
 test('one failing endpoint while others answer is no outage', async () => {

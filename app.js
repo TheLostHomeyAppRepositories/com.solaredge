@@ -28,6 +28,8 @@ const {
   PERIOD_MS, MARGIN_MS, learnCadence, judgesTick, tickPhase, adaptMargin, delayToNextTick,
 } = require('./lib/solarEdgeTiming');
 
+const RATE_LIMIT_NOTIFICATION_INTERVAL = 24 * 60 * 60 * 1000;
+
 const clientId = ({ username, password }) => JSON.stringify([username, password]);
 
 module.exports = class SolarEdgeApp extends Homey.App {
@@ -63,9 +65,20 @@ module.exports = class SolarEdgeApp extends Homey.App {
       log: (...args) => this.log('[client]', ...args),
       error: (...args) => this.error('[client]', ...args),
       onRefreshToken: (token) => this.storeRefreshToken(wrapped, token),
+      onRateLimit: () => this.notifyRateLimit(),
     });
     wrapped = capture.wrap(client, (line) => this.log(line));
     return wrapped;
+  }
+
+  /** On Homey Cloud a timeline note on a rate limit, at most once a day. */
+  notifyRateLimit() {
+    if (this.homey.platform !== 'cloud') return;
+    const last = Number(this.homey.settings.get('rateLimitNotifiedAt')) || 0;
+    if (Date.now() - last < RATE_LIMIT_NOTIFICATION_INTERVAL) return;
+    this.homey.settings.set('rateLimitNotifiedAt', Date.now());
+    this.homey.notifications.createNotification({ excerpt: this.homey.__('errors.rateLimitedCloud') })
+      .catch((error) => this.error(error));
   }
 
   /**
