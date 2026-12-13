@@ -88,5 +88,8 @@
   },
   "2.3.2": {
     "en": "No connection alarm when only part of the site is offline. Longer Modbus timeout for slow inverters. Clear message when an account has no installation. Minor other fixes and improvements."
+  },
+  "2.3.3": {
+    "en": "Inverters now stay available at night. Added a warning when some Modbus values stop updating. Fewer requests to SolarEdge after a rate limit; on Homey Cloud a message asks you to contact SolarEdge. Minor other fixes and improvements."
   }
 }
