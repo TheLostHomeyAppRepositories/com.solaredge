@@ -14,7 +14,7 @@
     "modbusProbeFailed": "Ingen kompatibel enhed svarede på denne adresse.",
     "modbusNoData": "Ingen data modtaget.",
     "modbusUnreachable": "Enheden kan ikke nås:",
-    "modbusPartial": "Nogle værdier opdateres ikke. Enhedens firmware er muligvis for gammel.",
+    "modbusPartial": "Nogle værdier opdateres ikke.",
     "modbusNoUnits": "Der blev ikke fundet noget af denne type på denne adresse.",
     "modbusWriteFailed": "Kunne ikke sende kommandoen:",
     "powerLimitRejected": "Inverteren accepterede ikke effektgrænsen.",

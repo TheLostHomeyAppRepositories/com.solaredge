@@ -14,7 +14,7 @@
     "modbusProbeFailed": "Geen compatibel apparaat reageerde op dit adres.",
     "modbusNoData": "Geen data ontvangen.",
     "modbusUnreachable": "Apparaat niet bereikbaar:",
-    "modbusPartial": "Sommige waarden worden niet bijgewerkt. De firmware van het apparaat is mogelijk te oud.",
+    "modbusPartial": "Sommige waarden worden niet bijgewerkt.",
     "modbusNoUnits": "Op dit adres is niets van deze soort gevonden.",
     "modbusWriteFailed": "Kon de opdracht niet versturen:",
     "powerLimitRejected": "De omvormer heeft de vermogenslimiet niet overgenomen.",

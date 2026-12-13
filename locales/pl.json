@@ -14,7 +14,7 @@
     "modbusProbeFailed": "Pod tym adresem nie odpowiedziało żadne zgodne urządzenie.",
     "modbusNoData": "Nie otrzymano danych.",
     "modbusUnreachable": "Urządzenie nieosiągalne:",
-    "modbusPartial": "Niektóre wartości się nie aktualizują. Oprogramowanie urządzenia może być za stare.",
+    "modbusPartial": "Niektóre wartości się nie aktualizują.",
     "modbusNoUnits": "Pod tym adresem nie znaleziono niczego tego typu.",
     "modbusWriteFailed": "Nie udało się wysłać polecenia:",
     "powerLimitRejected": "Falownik nie przyjął limitu mocy.",
