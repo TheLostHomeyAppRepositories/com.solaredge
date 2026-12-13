@@ -14,6 +14,7 @@
     "modbusProbeFailed": "Ingen kompatibel enhet svarade på den här adressen.",
     "modbusNoData": "Ingen data mottagen.",
     "modbusUnreachable": "Enheten kan inte nås:",
+    "modbusPartial": "Vissa värden uppdateras inte. Enhetens firmware kan vara för gammal.",
     "modbusNoUnits": "Inget av den här typen hittades på den här adressen.",
     "modbusWriteFailed": "Kunde inte skicka kommandot:",
     "powerLimitRejected": "Växelriktaren accepterade inte effektgränsen.",

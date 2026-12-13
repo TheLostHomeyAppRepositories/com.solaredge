@@ -14,6 +14,7 @@
     "modbusProbeFailed": "Aucun appareil compatible n'a répondu à cette adresse.",
     "modbusNoData": "Aucune donnée reçue.",
     "modbusUnreachable": "Appareil injoignable :",
+    "modbusPartial": "Certaines valeurs ne sont pas mises à jour. Le firmware de l'appareil est peut-être trop ancien.",
     "modbusNoUnits": "Rien de ce type n'a été trouvé à cette adresse.",
     "modbusWriteFailed": "Impossible d'envoyer la commande :",
     "powerLimitRejected": "L'onduleur n'a pas accepté la limite de puissance.",

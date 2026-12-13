@@ -14,6 +14,7 @@
     "modbusProbeFailed": "Unter dieser Adresse hat kein kompatibles Gerät geantwortet.",
     "modbusNoData": "Keine Daten empfangen.",
     "modbusUnreachable": "Gerät nicht erreichbar:",
+    "modbusPartial": "Einige Werte werden nicht aktualisiert. Die Firmware des Geräts ist möglicherweise zu alt.",
     "modbusNoUnits": "Unter dieser Adresse wurde nichts dieser Art gefunden.",
     "modbusWriteFailed": "Befehl konnte nicht gesendet werden:",
     "powerLimitRejected": "Der Wechselrichter hat das Leistungslimit nicht übernommen.",

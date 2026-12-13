@@ -14,6 +14,7 @@
     "modbusProbeFailed": "Ingen kompatibel enhet svarte på denne adressen.",
     "modbusNoData": "Ingen data mottatt.",
     "modbusUnreachable": "Enheten kan ikke nås:",
+    "modbusPartial": "Noen verdier oppdateres ikke. Fastvaren på enheten kan være for gammel.",
     "modbusNoUnits": "Ingenting av denne typen ble funnet på denne adressen.",
     "modbusWriteFailed": "Kunne ikke sende kommandoen:",
     "powerLimitRejected": "Vekselretteren godtok ikke effektgrensen.",

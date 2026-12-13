@@ -14,6 +14,7 @@
     "modbusProbeFailed": "Nessun dispositivo compatibile ha risposto a questo indirizzo.",
     "modbusNoData": "Nessun dato ricevuto.",
     "modbusUnreachable": "Dispositivo non raggiungibile:",
+    "modbusPartial": "Alcuni valori non si aggiornano. Il firmware del dispositivo potrebbe essere troppo vecchio.",
     "modbusNoUnits": "A questo indirizzo non è stato trovato nulla di questo tipo.",
     "modbusWriteFailed": "Impossibile inviare il comando:",
     "powerLimitRejected": "L'inverter non ha accettato il limite di potenza.",
