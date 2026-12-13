@@ -44,7 +44,8 @@
       "searching": "Søger på dit netværk...",
       "found": "Fundet:",
       "notFound": "Intet fundet automatisk: indtast adressen."
-    }
+    },
+    "manualEntry": "Manuelt"
   },
   "settings": {
     "host": "IP-adresse",
@@ -54,6 +55,14 @@
       "dynamic": "Dynamisk, tilbage til __fallback__ % efter __timeout__ s uden kommando",
       "basic": "Basis",
       "unavailable": "Ikke tilgængelig"
-    }
+    },
+    "energyManagerNone": "Ikke fundet"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: Homeys batteristyring er overtaget et andet sted, for eksempel i mySolarEdge eller af et energiselskab.",
+    "controlOverriddenBy": "**__name__**: __manager__ styrer også denne enhed."
+  },
+  "repair": {
+    "current": "nuværende"
   }
 }

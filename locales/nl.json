@@ -44,7 +44,8 @@
       "searching": "Je netwerk wordt doorzocht...",
       "found": "Gevonden:",
       "notFound": "Niets automatisch gevonden: vul het adres in."
-    }
+    },
+    "manualEntry": "Handmatig"
   },
   "settings": {
     "host": "IP-adres",
@@ -54,6 +55,14 @@
       "dynamic": "Dynamisch, terug naar __fallback__ % na __timeout__ s zonder opdracht",
       "basic": "Basis",
       "unavailable": "Niet beschikbaar"
-    }
+    },
+    "energyManagerNone": "Niet gevonden"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: de batterijsturing door Homey is elders overgenomen, bijvoorbeeld in mySolarEdge of door een energieleverancier.",
+    "controlOverriddenBy": "**__name__**: __manager__ stuurt dit apparaat ook aan."
+  },
+  "repair": {
+    "current": "huidig"
   }
 }

@@ -44,7 +44,8 @@
       "searching": "Ricerca nella tua rete...",
       "found": "Trovato:",
       "notFound": "Nessun risultato automatico: inserisci l'indirizzo."
-    }
+    },
+    "manualEntry": "Manuale"
   },
   "settings": {
     "host": "Indirizzo IP",
@@ -54,6 +55,14 @@
       "dynamic": "Dinamica, torna a __fallback__ % dopo __timeout__ s senza comando",
       "basic": "Base",
       "unavailable": "Non disponibile"
-    }
+    },
+    "energyManagerNone": "Non trovato"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: il controllo della batteria da parte di Homey è stato preso altrove, ad esempio in mySolarEdge o da un fornitore di energia.",
+    "controlOverriddenBy": "**__name__**: anche __manager__ controlla questo dispositivo."
+  },
+  "repair": {
+    "current": "attuale"
   }
 }

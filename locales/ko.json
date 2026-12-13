@@ -44,7 +44,8 @@
       "searching": "네트워크를 검색하는 중...",
       "found": "찾음:",
       "notFound": "자동으로 찾지 못했습니다. 주소를 입력하세요."
-    }
+    },
+    "manualEntry": "직접 입력"
   },
   "settings": {
     "host": "IP 주소",
@@ -54,6 +55,14 @@
       "dynamic": "동적, 명령이 없으면 __timeout__초 후 __fallback__ %로 복귀",
       "basic": "기본",
       "unavailable": "사용할 수 없음"
-    }
+    },
+    "energyManagerNone": "찾을 수 없음"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: Homey의 배터리 제어가 다른 곳(예: mySolarEdge 또는 에너지 공급업체)에서 넘겨받아졌습니다.",
+    "controlOverriddenBy": "**__name__**: __manager__도 이 기기를 제어하고 있습니다."
+  },
+  "repair": {
+    "current": "현재"
   }
 }

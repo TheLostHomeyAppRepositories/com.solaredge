@@ -44,7 +44,8 @@
       "searching": "Поиск в вашей сети...",
       "found": "Найдено:",
       "notFound": "Автоматически ничего не найдено: введите адрес."
-    }
+    },
+    "manualEntry": "Вручную"
   },
   "settings": {
     "host": "IP-адрес",
@@ -54,6 +55,14 @@
       "dynamic": "Динамическое, возврат к __fallback__ % через __timeout__ с без команды",
       "basic": "Базовое",
       "unavailable": "Недоступно"
-    }
+    },
+    "energyManagerNone": "Не найден"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: управление батареей со стороны Homey перехвачено, например в mySolarEdge или поставщиком энергии.",
+    "controlOverriddenBy": "**__name__**: __manager__ тоже управляет этим устройством."
+  },
+  "repair": {
+    "current": "текущее"
   }
 }
