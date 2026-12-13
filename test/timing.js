@@ -30,7 +30,7 @@ require('./harness'); // the homey stub
 const {
   PERIOD_MS, MARGIN_MS, tickPhase, adaptMargin, delayToNextTick,
 } = require('../lib/solarEdgeTiming');
-const { isAsleep } = require('../lib/inverterSleep');
+const { isAsleep, isGone } = require('../lib/inverterSleep');
 
 const App = require(path.join(__dirname, '..', 'app.js')); // eslint-disable-line import/no-dynamic-require
 
@@ -134,6 +134,8 @@ check(isAsleep(night, { cadenceMs: 3 * PERIOD_MS, nowMs: minutes(20) }), '15-min
 check(!isAsleep([{ ...night[0], pAc_W: 1040 }], { nowMs: minutes(60) }), 'asleep after a cut-off while producing');
 check(!isAsleep([{ ...night[0], inverterStatus: 'FAULT' }], { nowMs: minutes(60) }), 'asleep after a fault');
 check(isAsleep([{ ...night[0], inverterStatus: 'PRODUCTION' }], { nowMs: minutes(60) }), 'not asleep with its status still production');
+check(!isGone(night, { nowMs: minutes(23 * 60) }), 'gone within a day');
+check(isGone(night, { nowMs: minutes(25 * 60) }), 'not gone after a day');
 
 Date.now = RealNow;
 app.stopPolling(client);

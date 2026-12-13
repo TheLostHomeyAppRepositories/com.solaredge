@@ -4,6 +4,7 @@
     "loginRefused": "SolarEdge refused the login. The app tries again later.",
     "timeout": "SolarEdge did not respond in time.",
     "unreachable": "SolarEdge cannot be reached.",
+    "noData": "No data from the inverter for over a day.",
     "api": "SolarEdge error",
     "notLoggedIn": "Not logged in.",
     "noSites": "No installation found on this account.",

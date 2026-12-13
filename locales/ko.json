@@ -4,6 +4,7 @@
     "loginRefused": "SolarEdge가 로그인을 거부했습니다. 앱이 나중에 다시 시도합니다.",
     "timeout": "SolarEdge가 제시간에 응답하지 않았습니다.",
     "unreachable": "SolarEdge에 연결할 수 없습니다.",
+    "noData": "하루 넘게 인버터 데이터가 없습니다.",
     "api": "SolarEdge 오류",
     "notLoggedIn": "로그인되지 않았습니다.",
     "noSites": "이 계정에서 설치를 찾을 수 없습니다.",

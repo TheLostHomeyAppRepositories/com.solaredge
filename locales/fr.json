@@ -4,6 +4,7 @@
     "loginRefused": "SolarEdge a refusé la connexion. L'app réessaiera plus tard.",
     "timeout": "SolarEdge n'a pas répondu à temps.",
     "unreachable": "SolarEdge est injoignable.",
+    "noData": "Aucune donnée de l'onduleur depuis plus d'un jour.",
     "api": "Erreur SolarEdge",
     "notLoggedIn": "Non connecté.",
     "noSites": "Aucune installation trouvée sur ce compte.",

@@ -4,6 +4,7 @@
     "loginRefused": "SolarEdge odrzucił logowanie. Aplikacja spróbuje ponownie później.",
     "timeout": "SolarEdge nie odpowiedział na czas.",
     "unreachable": "Brak połączenia z SolarEdge.",
+    "noData": "Brak danych z falownika od ponad doby.",
     "api": "Błąd SolarEdge",
     "notLoggedIn": "Nie zalogowano.",
     "noSites": "Nie znaleziono instalacji na tym koncie.",

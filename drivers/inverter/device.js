@@ -22,7 +22,7 @@ along with com.solaredge.  If not, see <http://www.gnu.org/licenses/>.
 const CommonDevice = require('../../lib/common_device');
 const { dateIn } = require('../../lib/deviceHelpers');
 const finite = require('../../lib/finite');
-const { isAsleep, isSilent } = require('../../lib/inverterSleep');
+const { isAsleep, isSilent, isGone } = require('../../lib/inverterSleep');
 
 // energyOverview time period -> capability (energy in Wh)
 const ENERGY_CAPABILITIES = {
@@ -155,11 +155,12 @@ const liveValues = (information, { serials, statuses, cadenceMs }) => {
   const live = pick(information?.serialToLiveData, serials);
   const reported = live.map((item) => item.inverterStatus).filter((status) => typeof status === 'string');
   // asleep for the night the inverter stops uploading, its last status still 'production' (Dijker)
-  if (isAsleep(live, { cadenceMs })) values.inverter_status = 'sleeping';
+  const asleep = isAsleep(live, { cadenceMs });
+  if (asleep) values.inverter_status = 'sleeping';
   else if (reported.length) values.inverter_status = statusOf(reported, statuses);
 
   return {
-    values, phases, live, reported,
+    values, phases, live, reported, asleep,
   };
 };
 
@@ -286,12 +287,6 @@ module.exports = class SolarEdgeInverterDevice extends CommonDevice {
       await this.updatePower();
     }
 
-    if (sitePowerflow.solarProduction?.isActive) {
-      await this.setAvailable();
-    } else {
-      await this.setUnavailable();
-    }
-
     // optional readings: a failure leaves the device as it is
     if (this.energyDue()) {
       // updateSiteAlarms reuses the live data of updateInverterDetails
@@ -301,6 +296,11 @@ module.exports = class SolarEdgeInverterDevice extends CommonDevice {
       await this.updateInverterDetails().catch((error) => this.error(`Error Fetching Inverter Details: ${error.message}`));
       await this.updateSiteAlarms().catch((error) => this.error(`Error Fetching Site Alarms: ${error.message}`));
     }
+
+    // available at night too (solarProduction inactive): unavailable made Homey Energy chart a
+    // made-up 120 W for the solar panel (SHS 13.5.5+, forum #114); silent for over a day: unavailable
+    if (this.live && isGone(this.live)) await this.setUnavailable(this.homey.__('errors.noData'));
+    else await this.setAvailable();
   }
 
   /**
@@ -438,7 +438,7 @@ module.exports = class SolarEdgeInverterDevice extends CommonDevice {
 
     const information = await invertersInformation(this.client, serials);
     const {
-      values, phases, live, reported,
+      values, phases, live, reported, asleep,
     } = liveValues(information, { serials: own, statuses: statusesOf(this.homey), cadenceMs: this.homey.app?.uploadCadence?.(this.client) });
 
     // the account's energy tick follows the inverters' measurement moments (app.js)
@@ -468,9 +468,11 @@ module.exports = class SolarEdgeInverterDevice extends CommonDevice {
     }
 
     await this.recordSeenCaps(values);
+    // asleep: its last voltages cleared, as in the Modbus drivers and the sister apps
+    if (asleep) for (const phase of PHASES) values[`measure_voltage.${phase}`] = null;
     for (const [capability, value] of Object.entries(values)) {
-      // an unknown status or no temperature yet is cleared rather than left stale
-      if (value === null && !['inverter_status', 'measure_temperature.max'].includes(capability)) continue;
+      // an unknown status, no temperature yet or an asleep inverter's readings are cleared rather than left stale
+      if (value === null && !asleep && !['inverter_status', 'measure_temperature.max'].includes(capability)) continue;
       // eslint-disable-next-line no-await-in-loop
       await this.setCapability(capability, value);
     }

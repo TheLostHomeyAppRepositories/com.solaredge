@@ -4,6 +4,7 @@
     "loginRefused": "SolarEdge avviste innloggingen. Appen prøver igjen senere.",
     "timeout": "SolarEdge svarte ikke i tide.",
     "unreachable": "SolarEdge kan ikke nås.",
+    "noData": "Ingen data fra vekselretteren på over et døgn.",
     "api": "SolarEdge-feil",
     "notLoggedIn": "Ikke logget inn.",
     "noSites": "Fant ikke noe anlegg på denne kontoen.",

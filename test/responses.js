@@ -141,7 +141,10 @@ const runSite = async (file) => {
         console.log(`  ${label} ${device.available ? 'available' : 'unavailable'}: ${JSON.stringify(device.values)}`);
         continue;
       }
-      const empty = Object.keys(device.values).filter((id) => device.values[id] === null && !MAY_STAY_EMPTY.includes(id));
+      // an asleep inverter's voltages are cleared
+      const asleep = device.values.inverter_status === 'sleeping';
+      const empty = Object.keys(device.values).filter((id) => device.values[id] === null && !MAY_STAY_EMPTY.includes(id)
+        && !(asleep && id.startsWith('measure_voltage')));
       check(!empty.length, `${label}: left empty: ${empty.join(', ')}`);
       DEVICE_CHECKS[result.driverId]?.(device.values, capture, label);
       if (capture.synthetic) {

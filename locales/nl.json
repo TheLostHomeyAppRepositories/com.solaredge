@@ -4,6 +4,7 @@
     "loginRefused": "SolarEdge weigert de login. De app probeert het later opnieuw.",
     "timeout": "SolarEdge reageerde niet op tijd.",
     "unreachable": "SolarEdge is niet bereikbaar.",
+    "noData": "Al meer dan een dag geen data van de omvormer.",
     "api": "SolarEdge-fout",
     "notLoggedIn": "Niet ingelogd.",
     "noSites": "Geen installatie gevonden op dit account.",

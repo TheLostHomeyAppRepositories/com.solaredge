@@ -4,6 +4,7 @@
     "loginRefused": "SolarEdge rechazó el inicio de sesión. La app lo intentará más tarde.",
     "timeout": "SolarEdge no respondió a tiempo.",
     "unreachable": "No se puede conectar con SolarEdge.",
+    "noData": "Sin datos del inversor desde hace más de un día.",
     "api": "Error de SolarEdge",
     "notLoggedIn": "No has iniciado sesión.",
     "noSites": "No se encontró ninguna instalación en esta cuenta.",
