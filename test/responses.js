@@ -27,6 +27,7 @@ along with com.solaredge.  If not, see <http://www.gnu.org/licenses/>.
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { asleepValues } = require('../lib/deviceHelpers');
 const {
   CAPTURES, freezeTime, pairAndPoll, replayClient,
 } = require('./harness');
@@ -141,10 +142,10 @@ const runSite = async (file) => {
         console.log(`  ${label} ${device.available ? 'available' : 'unavailable'}: ${JSON.stringify(device.values)}`);
         continue;
       }
-      // an asleep inverter's voltages are cleared
+      // an asleep inverter's live readings are cleared (deviceHelpers.asleepValues)
       const asleep = device.values.inverter_status === 'sleeping';
       const empty = Object.keys(device.values).filter((id) => device.values[id] === null && !MAY_STAY_EMPTY.includes(id)
-        && !(asleep && id.startsWith('measure_voltage')));
+        && !(asleep && asleepValues([id])[id] === null));
       check(!empty.length, `${label}: left empty: ${empty.join(', ')}`);
       DEVICE_CHECKS[result.driverId]?.(device.values, capture, label);
       if (capture.synthetic) {

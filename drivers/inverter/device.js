@@ -20,7 +20,7 @@ along with com.solaredge.  If not, see <http://www.gnu.org/licenses/>.
 'use strict';
 
 const CommonDevice = require('../../lib/common_device');
-const { dateIn } = require('../../lib/deviceHelpers');
+const { asleepValues, dateIn } = require('../../lib/deviceHelpers');
 const finite = require('../../lib/finite');
 const { isAsleep, isSilent, isGone } = require('../../lib/inverterSleep');
 
@@ -469,8 +469,8 @@ module.exports = class SolarEdgeInverterDevice extends CommonDevice {
     }
 
     await this.recordSeenCaps(values);
-    // asleep: its last voltages cleared, as in the Modbus drivers and the sister apps
-    if (asleep) for (const phase of PHASES) values[`measure_voltage.${phase}`] = null;
+    // asleep: as the Modbus drivers and the sister apps; the day's maximum temperature stays
+    if (asleep) Object.assign(values, asleepValues(this.getCapabilities().filter((capability) => capability !== 'measure_temperature.max')));
     for (const [capability, value] of Object.entries(values)) {
       // an unknown status, no temperature yet or an asleep inverter's readings are cleared rather than left stale
       if (value === null && !asleep && !['inverter_status', 'measure_temperature.max'].includes(capability)) continue;
