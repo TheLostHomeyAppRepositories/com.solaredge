@@ -93,7 +93,6 @@
     "en": "Inverters now stay available at night. Added a warning when some Modbus values stop updating. Fewer requests to SolarEdge after a rate limit; on Homey Cloud a message asks you to contact SolarEdge. Minor other fixes and improvements."
   },
   "2.4.0": {
-    "en": "SolarEdge no longer works with Homey Cloud: devices there are unavailable and new ones cannot be added. Support for Homey Cloud ends in the next version.",
-    "nl": "SolarEdge werkt niet meer met Homey Cloud: devices daar zijn niet beschikbaar en nieuwe toevoegen kan niet meer. Ondersteuning voor Homey Cloud stopt in de volgende versie."
+    "en": "SolarEdge no longer works with Homey Cloud: devices there are unavailable and new ones cannot be added. Support for Homey Cloud ends in the next version. Minor other fixes and improvements."
   }
 }

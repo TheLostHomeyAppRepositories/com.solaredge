@@ -66,14 +66,14 @@ module.exports = class SolarEdgeEVChargerDevice extends CommonDevice {
     const { siteId, reporterId } = this.getData();
     // the payload of the hot-water projects (barnold89, rolflied); an EV charger in AUTO is seen in
     // briadelour's example_raw_json, switching one to it from here is not
-    await this.client.setSiteDeviceApplianceActivationState({ siteId, reporterId, state: { mode: 'AUTO' } });
+    await this.api.setSiteDeviceApplianceActivationState({ siteId, reporterId, state: { mode: 'AUTO' } });
     this.log(this.getName(), 'set to automatic');
   }
 
   async onCapabilityEVChargerState(value) {
     const { siteId, reporterId } = this.getData();
 
-    await this.client.setSiteDeviceApplianceActivationState({
+    await this.api.setSiteDeviceApplianceActivationState({
       siteId,
       reporterId,
       state: {

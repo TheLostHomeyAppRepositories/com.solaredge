@@ -1,5 +1,5 @@
 {
-  "cloudEnd": "SolarEdge больше не работает с Homey Cloud. Приложение SolarEdge можно удалить.",
+  "cloudEnd": "SolarEdge больше не работает с Homey Cloud; приложение можно удалить.",
   "errors": {
     "invalidCredentials": "Неверный адрес электронной почты и/или пароль.",
     "loginRefused": "SolarEdge отклонил вход. Приложение повторит попытку позже.",

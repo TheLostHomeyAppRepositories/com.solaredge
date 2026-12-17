@@ -224,6 +224,29 @@ const tests = {
     }
   },
 
+  'reconnect() opens a new socket for the next request': async function() {
+    let sockets = 0;
+    const server = net.createServer((socket) => {
+      sockets += 1;
+      socket.on('data', (frame) => goodServer(frame, socket));
+      socket.on('error', () => {});
+    });
+    await new Promise((resolve) => {
+      server.listen(0, '127.0.0.1', resolve);
+    });
+    const client = new ModbusClient({ host: '127.0.0.1', port: server.address().port, timeout: 500 });
+    try {
+      await client.readRegisters(1, 1);
+      assert.strictEqual(client.forUnit(1).reconnect(), true);
+      assert.strictEqual((await client.readRegisters(7, 1)).readUInt16BE(0), 7);
+      await client.readRegisters(8, 1);
+      assert.strictEqual(sockets, 2);
+    } finally {
+      client.destroy();
+      server.close();
+    }
+  },
+
   'keeps gapMs between two requests': async function() {
     const arrivals = [];
     const server = await startServer((frame, socket) => {

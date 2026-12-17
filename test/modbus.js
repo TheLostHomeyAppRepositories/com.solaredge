@@ -913,6 +913,153 @@ const outageChecks = async () => {
   check(restarted.warning === 'a', `warning: a failed write is not retried (${restarted.warning})`);
 };
 
+/** The shared Modbus layer without a server: reconnects, paused blocks, sleeping units, a move, probing. */
+const sharedChecks = async () => {
+  const ModbusDevice = require(path.join(ROOT, 'lib', 'modbus_device.js')); // eslint-disable-line import/no-dynamic-require, global-require
+  const ModbusDriver = require(path.join(ROOT, 'lib', 'modbus_driver.js')); // eslint-disable-line import/no-dynamic-require, global-require
+  const brand = require(path.join(ROOT, 'lib', 'modbusBrand.js')); // eslint-disable-line import/no-dynamic-require, global-require
+  const { ModbusException } = ModbusClient;
+  const RealNow = Date.now;
+  let now = RealNow();
+  Date.now = () => now;
+  try {
+    // a required block refused after it read: reconnect, then back off while that does not help
+    let answer = 'ok';
+    const reconnects = [];
+    const client = {
+      readRegisters: async (start, count) => {
+        if (start === 2 && answer !== 'ok') throw answer;
+        return Buffer.alloc(count * 2);
+      },
+      reconnect: (minIntervalMs) => {
+        reconnects.push(now);
+        return minIntervalMs >= 0;
+      },
+    };
+    const unit = {
+      failures: 0, detected: {}, client, log() {},
+    };
+    const blocks = [{ start: 1, count: 1, failures: 0 }, { start: 2, count: 1, failures: 0 }];
+    const read = () => ModbusDevice.prototype.readBlocks.call(unit, blocks);
+    await read();
+    answer = new ModbusException(2);
+    const t0 = now;
+    for (let second = 0; second <= 200; second += 5) {
+      now = t0 + second * 1000;
+      await read(); // eslint-disable-line no-await-in-loop
+    }
+    const gaps = reconnects.map((at) => (at - t0) / 1000);
+    check(JSON.stringify(gaps) === '[0,60,180]', `reconnect: at ${JSON.stringify(gaps)} s, not backing off`);
+    answer = 'ok';
+    await read();
+    answer = new ModbusException(2);
+    now += 5000;
+    await read();
+    check(reconnects.length === 4, `reconnect: not at once after the block answered again (${reconnects.length})`);
+
+    // a socket another unit just renewed is not renewed again
+    const shared = new ModbusClient({ host: '127.0.0.1', port: 1 });
+    check(shared.reconnect(60000) && !shared.reconnect(60000) && shared.renew, 'reconnect: the shared socket renewed twice within a minute');
+    shared.destroy();
+
+    // an optional block that times out is paused, one that is refused dropped
+    const timedOut = Object.assign(Error('timeout'), { timedOut: true });
+    const optional = (error) => {
+      const block = {
+        start: 3, count: 1, failures: 0, optional: true,
+      };
+      const failing = {
+        ...unit,
+        client: {
+          readRegisters: async (start, count) => {
+            if (start === 3) throw error; return Buffer.alloc(count * 2);
+          },
+        },
+      };
+      return { block, poll: () => ModbusDevice.prototype.readBlocks.call(failing, [{ start: 1, count: 1, failures: 0 }, block]) };
+    };
+    const slow = optional(timedOut);
+    for (let i = 0; i < 3; i += 1) await slow.poll(); // eslint-disable-line no-await-in-loop
+    check(!slow.block.disabled && slow.block.pausedUntil > now, `optional block: a timeout ${slow.block.disabled ? 'dropped' : 'did not pause'} it`);
+    const absent = optional(new ModbusException(2));
+    for (let i = 0; i < 3; i += 1) await absent.poll(); // eslint-disable-line no-await-in-loop
+    check(absent.block.disabled === true, 'optional block: refused 3 times and still read');
+
+    // a meter sleeps with its inverter only while that inverter does not answer
+    const inverter = {
+      endpoint: { host: 'h', port: 502, unitId: 1 }, failures: 0, outage: null, asleep: () => true,
+    };
+    const meter = { endpoint: inverter.endpoint, homey: { drivers: { getDriver: () => ({ getDevices: () => [inverter] }) } } };
+    check(!ModbusDevice.prototype.unitAsleep.call(meter, 'inverter'), 'sleepsWith: asleep next to an inverter that answers');
+    Object.assign(inverter, { failures: 1, outage: { asleep: true } });
+    check(ModbusDevice.prototype.unitAsleep.call(meter, 'inverter'), 'sleepsWith: awake next to a sleeping inverter');
+
+    // a move: no poll between stopping and the new connection
+    const driver = loadDriver('inverter_modbus');
+    const steps = [];
+    const moved = {
+      store: {},
+      polling: false,
+      getStoreValue(key) {
+        return this.store[key] ?? null;
+      },
+      async setStoreValue(key, value) {
+        steps.push(`store ${key}`); this.store[key] = value;
+      },
+      async setSettings() {
+        steps.push('settings');
+      },
+      stopPolling: () => steps.push('stop'),
+      pollEnded: ModbusDevice.prototype.pollEnded,
+      homey: driver.homey,
+      async adoptUnit(id, { variantChanged }) {
+        steps.push(`adopt ${variantChanged}`);
+      },
+      async connect() {
+        steps.push('connect');
+      },
+      startPolling: () => steps.push('start'),
+      poll: async () => steps.push('poll'),
+    };
+    driver.probe = async () => ({ serialNumber: 'X', unitSerial: 'X', variant: 'h1' });
+    await driver.moveDevice(moved, { host: '127.0.0.1', port: 1502, unitId: 1 }, '');
+    check(steps.join() === 'stop,settings,store unitSerial,store variant,adopt true,connect,start', `move: ${steps.join()}`);
+
+    // probing: a fallback unit id only inside the deadline; only a refusal means the driver's own family
+    const probing = loadDriver('inverter_modbus');
+    const fallbackMap = { ...probing.definition, unitIdFallbacks: [247] };
+    Object.defineProperty(probing, 'definition', { get: () => fallbackMap });
+    const tried = [];
+    probing.probeUnit = async ({ unitId }) => {
+      tried.push(unitId);
+      now += 20000;
+      throw timedOut;
+    };
+    await probing.probe({ host: 'h', port: 502, unitId: fallbackMap.unitId }).catch(() => {});
+    check(tried.length === 1, `probe: unit ids ${JSON.stringify(tried)} tried past the deadline`);
+
+    const saved = { variants: brand.variants, variantOf: brand.variantOf, variantBlocks: brand.variantBlocks };
+    Object.assign(brand, { variants: { other: { inverter_modbus: {} } }, variantOf: () => 'other', variantBlocks: [] });
+    try {
+      const family = loadDriver('inverter_modbus');
+      family.read = async () => {
+        throw new ModbusException(6);
+      };
+      const busy = await family.variantAt({}).then(() => null, (error) => error);
+      check(busy?.code === 6, `register family: a busy unit gave ${busy ? busy.message : 'the own family'}`);
+      family.read = async () => {
+        throw new ModbusException(2);
+      };
+      check(await family.variantAt({}) === undefined, 'register family: a refusal was not the own family');
+    } finally {
+      Object.assign(brand, saved);
+    }
+    check(typeof ModbusDriver.probedEndpoint === 'function', 'probedEndpoint missing');
+  } finally {
+    Date.now = RealNow;
+  }
+};
+
 // pairing starts no follower probe that could end past its deadline (Homey ends list_devices at 30 s)
 const pairDeadline = async () => {
   const driver = loadDriver('inverter_modbus');
@@ -938,6 +1085,7 @@ const pairDeadline = async () => {
 (async () => {
   kebaIdentity();
   await pairDeadline();
+  await sharedChecks();
   await outageChecks();
   await unitChecks();
   await discovery();

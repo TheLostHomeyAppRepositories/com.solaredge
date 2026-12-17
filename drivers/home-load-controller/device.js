@@ -70,7 +70,7 @@ module.exports = class SolarEdgeHomeLoadControllerDevice extends CommonDevice {
   async onCapabilityState(value) {
     const { siteId, reporterId } = this.getData();
 
-    await this.client.setSiteDeviceApplianceActivationState({
+    await this.api.setSiteDeviceApplianceActivationState({
       siteId,
       reporterId,
       state: { ...ACTIVATION_STATES[value] },
