@@ -1,7 +1,7 @@
 Verfolge deine SolarEdge-Anlage live in Homey: Solarertrag, Hausverbrauch, das Netz, deinen Batteriespeicher und das Laden deines Elektroautos. Nutze die Daten in Flows und in Homey Energy.
 
 Zwei Verbindungsarten:
-- Cloud: Melde dich mit der E-Mail-Adresse und dem Passwort deines mySolarEdge-Kontos an. Funktioniert auf jedem Homey, auch auf Homey Cloud.
+- Cloud: Melde dich mit der E-Mail-Adresse und dem Passwort deines mySolarEdge-Kontos an.
 - Modbus: Verbinde dich direkt mit dem Wechselrichter in deinem lokalen Netzwerk. Funktioniert nur auf Homey Pro. Modbus TCP muss am Wechselrichter aktiviert sein (dein Installateur kann das in SetApp erledigen).
 
 Cloud-Geräte: Wechselrichter (ein Gerät pro Wechselrichter), Zähler, Batterie, Ladestation und Home Load Controller.

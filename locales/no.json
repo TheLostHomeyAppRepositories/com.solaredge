@@ -1,11 +1,11 @@
 {
+  "cloudEnd": "SolarEdge fungerer ikke lenger med Homey Cloud. Du kan fjerne SolarEdge-appen.",
   "errors": {
     "invalidCredentials": "Ugyldig e-postadresse og/eller passord.",
     "loginRefused": "SolarEdge avviste innloggingen. Appen prøver igjen senere.",
     "timeout": "SolarEdge svarte ikke i tide.",
     "unreachable": "SolarEdge kan ikke nås.",
     "rateLimited": "SolarEdge får for mange forespørsler. Appen prøver igjen senere.",
-    "rateLimitedCloud": "SolarEdge blokkerer forespørsler fra Homey Cloud. Kontakt SolarEdge support for å løse det.",
     "noData": "Ingen data fra vekselretteren på over et døgn.",
     "api": "SolarEdge-feil",
     "notLoggedIn": "Ikke logget inn.",

@@ -1,7 +1,7 @@
 Sigue tu instalación SolarEdge en directo en Homey: producción solar, consumo de la casa, la red, tu batería y la carga de tu vehículo eléctrico. Usa los datos en Flows y en Homey Energy.
 
 Dos formas de conectar:
-- Nube: inicia sesión con el correo electrónico y la contraseña de tu cuenta mySolarEdge. Funciona en todos los Homey, incluido Homey Cloud.
+- Nube: inicia sesión con el correo electrónico y la contraseña de tu cuenta mySolarEdge.
 - Modbus: conexión directa con el inversor en tu red local. Solo funciona en Homey Pro. Modbus TCP debe estar activado en el inversor (tu instalador puede hacerlo en SetApp).
 
 Dispositivos en la nube: inversor (un dispositivo por inversor), contador, batería, cargador de VE y Home Load Controller.

@@ -28,8 +28,6 @@ const {
   PERIOD_MS, MARGIN_MS, learnCadence, judgesTick, tickPhase, adaptMargin, delayToNextTick,
 } = require('./lib/solarEdgeTiming');
 
-const RATE_LIMIT_NOTIFICATION_INTERVAL = 24 * 60 * 60 * 1000;
-
 const clientId = ({ username, password }) => JSON.stringify([username, password]);
 
 module.exports = class SolarEdgeApp extends Homey.App {
@@ -43,7 +41,16 @@ module.exports = class SolarEdgeApp extends Homey.App {
     this.registerFlowListeners();
     // users are asked to restart the app before a diagnostics report
     capture.arm('app start', { force: true });
+    this.notifyCloudEnd();
     this.log('SolarEdge app initialized');
+  }
+
+  /** On Homey Cloud, once: SolarEdge no longer works there, so the app can be removed. */
+  notifyCloudEnd() {
+    if (this.homey.platform !== 'cloud' || this.homey.settings.get('cloudEndNotified')) return;
+    this.homey.notifications.createNotification({ excerpt: this.homey.__('cloudEnd') })
+      .then(() => this.homey.settings.set('cloudEndNotified', true))
+      .catch((error) => this.error(error));
   }
 
   /**
@@ -65,7 +72,7 @@ module.exports = class SolarEdgeApp extends Homey.App {
       log: (...args) => this.log('[client]', ...args),
       error: (...args) => this.error('[client]', ...args),
       onRefreshToken: (token) => this.storeRefreshToken(wrapped, token),
-      onRateLimit: (retryAfterUntil) => this.notifyRateLimit(retryAfterUntil),
+      onRateLimit: (retryAfterUntil) => this.keepRetryAfter(retryAfterUntil),
       // the rate limit is per IP address, so one deadline for all accounts
       retryAfterUntil: Number(this.homey.settings.get('retryAfterUntil')) || 0,
     });
@@ -73,17 +80,11 @@ module.exports = class SolarEdgeApp extends Homey.App {
     return wrapped;
   }
 
-  /** Keep the Retry-After deadline across restarts; on Homey Cloud a timeline note, at most once a day. */
-  notifyRateLimit(retryAfterUntil) {
+  /** Keep the Retry-After deadline across restarts. */
+  keepRetryAfter(retryAfterUntil) {
     if (retryAfterUntil > (Number(this.homey.settings.get('retryAfterUntil')) || 0)) {
       this.homey.settings.set('retryAfterUntil', retryAfterUntil);
     }
-    if (this.homey.platform !== 'cloud') return;
-    const last = Number(this.homey.settings.get('rateLimitNotifiedAt')) || 0;
-    if (Date.now() - last < RATE_LIMIT_NOTIFICATION_INTERVAL) return;
-    this.homey.settings.set('rateLimitNotifiedAt', Date.now());
-    this.homey.notifications.createNotification({ excerpt: this.homey.__('errors.rateLimitedCloud') })
-      .catch((error) => this.error(error));
   }
 
   /**

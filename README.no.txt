@@ -1,7 +1,7 @@
 Følg SolarEdge-anlegget ditt live i Homey: solproduksjon, husets forbruk, strømnettet, batteriet ditt og lading av elbilen. Bruk dataene i Flows og i Homey Energy.
 
 To måter å koble til på:
-- Sky: logg inn med e-postadressen og passordet til mySolarEdge-kontoen din. Fungerer på alle Homey, også Homey Cloud.
+- Sky: logg inn med e-postadressen og passordet til mySolarEdge-kontoen din.
 - Modbus: koble direkte til vekselretteren på ditt lokale nettverk. Fungerer bare på Homey Pro. Modbus TCP må være slått på i vekselretteren (installatøren din kan gjøre dette i SetApp).
 
 Sky-enheter: vekselretter (én enhet per vekselretter), måler, batteri, ladestasjon og Home Load Controller.

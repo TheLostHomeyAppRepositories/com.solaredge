@@ -1,7 +1,7 @@
 Suivez votre installation SolarEdge en direct dans Homey : production solaire, consommation de la maison, le réseau, votre batterie et la recharge de votre véhicule électrique. Utilisez les données dans les Flows et dans Homey Energy.
 
 Deux modes de connexion :
-- Cloud : connectez-vous avec l'adresse e-mail et le mot de passe de votre compte mySolarEdge. Fonctionne sur tous les Homey, y compris Homey Cloud.
+- Cloud : connectez-vous avec l'adresse e-mail et le mot de passe de votre compte mySolarEdge.
 - Modbus : connexion directe à l'onduleur sur votre réseau local. Fonctionne uniquement sur Homey Pro. Modbus TCP doit être activé sur l'onduleur (votre installateur peut le faire dans SetApp).
 
 Appareils cloud : onduleur (un appareil par onduleur), compteur, batterie, borne de recharge et Home Load Controller.

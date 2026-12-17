@@ -1,7 +1,7 @@
 Volg je SolarEdge-installatie live in Homey: zonne-opbrengst, huisverbruik, het net, je thuisbatterij en het laden van je auto. Gebruik de gegevens in Flows en in Homey Energy.
 
 Twee manieren om te koppelen:
-- Cloud: log in met het e-mailadres en wachtwoord van je mySolarEdge-account. Werkt op elke Homey, ook Homey Cloud.
+- Cloud: log in met het e-mailadres en wachtwoord van je mySolarEdge-account.
 - Modbus: koppel rechtstreeks met de omvormer op je lokale netwerk. Werkt alleen op Homey Pro. Modbus TCP moet aan staan op de omvormer (je installateur kan dit doen in SetApp).
 
 Cloud-apparaten: omvormer (één apparaat per omvormer), meter, batterij, laadpaal en Home Load Controller.

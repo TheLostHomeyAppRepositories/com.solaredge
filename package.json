@@ -1,13 +1,13 @@
 {
   "name": "com.solaredge",
-  "version": "2.3.3",
+  "version": "2.4.0",
   "main": "app.js",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
     "lint": "eslint --ext .js,.ts --ignore-path .gitignore .",
-    "test": "node test/check-manifests.js && node test/migration.js && node test/capture-log.js && node test/devices.js && node test/flows.js && node test/timing.js && node test/cloud-client.js && node test/credentials.js && node test/responses.js && node test/modbus-client.js && node test/modbus.js && (test ! -f ../.agents/sync/sync-shared.js || node ../.agents/sync/sync-shared.js check com.solaredge)"
+    "test": "node test/check-manifests.js && node test/migration.js && node test/capture-log.js && node test/devices.js && node test/flows.js && node test/timing.js && node test/cloud-client.js && node test/credentials.js && node test/homey-cloud.js && node test/responses.js && node test/modbus-client.js && node test/modbus.js && (test ! -f ../.agents/sync/sync-shared.js || node ../.agents/sync/sync-shared.js check com.solaredge)"
   },
   "devDependencies": {
     "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",

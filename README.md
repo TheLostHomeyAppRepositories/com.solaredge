@@ -8,7 +8,7 @@ Connect your SolarEdge installation to [Homey](https://homey.app) and follow you
 
 The app connects in two ways:
 
-- **Cloud:** with your **mySolarEdge** account (the e-mail address and password of the mySolarEdge app). No API key or installer access needed. Works on every Homey, including Homey Cloud.
+- **Cloud:** with your **mySolarEdge** account (the e-mail address and password of the mySolarEdge app). No API key or installer access needed.
 - **Modbus:** directly to the inverter on your local network. Works only on Homey Pro.
 
 ## Supported devices
